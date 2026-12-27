@@ -47,9 +47,19 @@ function renderResidents(root, groups) {
     if (e.isIntersecting) { e.target.classList.add('in'); eio.unobserve(e.target); }
   }), { rootMargin: '0px 0px -12% 0px' }) : null;
   root.querySelectorAll('.eye').forEach(el => eio ? eio.observe(el) : el.classList.add('in'));
-  // 先読み（開く前から目元が出るように）
-  Object.values(window.CAST_MEDIA || {}).forEach(md => { [md.bg, md.chara].forEach(src => { const i = new Image(); i.src = src; }); });
+  // 大きな紹介画像は、カーソルを乗せた・触れた人の分だけ先に読み込む（全員分を一度に読まない）
+  const warm = e => { const t = e.target.closest && e.target.closest('.eye[data-key]'); if (t) preloadCast(t.dataset.key); };
+  document.addEventListener('pointerover', warm, { passive: true });
+  document.addEventListener('focusin', warm);
+  document.addEventListener('touchstart', warm, { passive: true });
   setupOverlay();
+}
+
+const _warmed = new Set();
+function preloadCast(key) {
+  const md = (window.CAST_MEDIA || {})[key];
+  if (!md || _warmed.has(key)) return; _warmed.add(key);
+  [md.bg, md.chara].forEach(src => { const i = new Image(); i.decoding = 'async'; i.src = src; });
 }
 
 function eyeTile(m, md) {
@@ -58,11 +68,9 @@ function eyeTile(m, md) {
   if (md) { a.type = 'button'; a.dataset.key = m.key; a.setAttribute('aria-label', m.name + 'の紹介を開く'); }
   let pic = `<span class="eye-ph">${esc(m.name.replace(/[\s・]/g, '').slice(0, 1))}</span>`;
   if (md && md.eye) {
-    const [x0, y0, cw] = md.eye, ch = cw / 4;
-    const st = `width:${(md.w / cw * 100).toFixed(3)}%;left:${(-x0 / cw * 100).toFixed(3)}%;top:${(-y0 / ch * 100).toFixed(3)}%`;
-    const g = md.gold || md.eye, gh = g[2] / 4;
-    const gst = `width:${(md.w / g[2] * 100).toFixed(3)}%;left:${(-g[0] / g[2] * 100).toFixed(3)}%;top:${(-g[1] / gh * 100).toFixed(3)}%`;
-    pic = `<img class="eb" src="${md.bg}" alt="" style="${gst}"><img class="ec" src="${md.chara}" alt="" style="${st}">`;
+    const dir = md.chara.replace(/[^/]+$/, '');   // 目元サムネイル（tools/make_eye_thumbs.py で作成）
+    const st = 'width:100%;left:0;top:0';
+    pic = `<img class="eb" src="${dir}eye_bg.webp" alt="" loading="lazy" decoding="async" width="720" height="180" style="${st}"><img class="ec" src="${dir}eye_ch.webp" alt="" loading="lazy" decoding="async" width="720" height="180" style="${st}">`;
   }
   a.innerHTML = `<span class="eye-pic">${pic}</span><span class="eye-cap">${m.kana ? `<i class="eye-kana">${esc(m.kana)}</i>` : ''}<b>${esc(m.name)}</b>${m.title ? `<small>${esc(m.title)}</small>` : ''}</span>`;
   return a;
@@ -104,6 +112,7 @@ function setupOverlay() {
   function route() {
     const k = (location.hash.match(/^#c-(.+)$/) || [])[1];
     const m = k && list.find(x => x.key === k);
+    if (m) { const i = idx(k); preloadCast(k); setTimeout(() => { preloadCast(list[(i + 1) % list.length].key); preloadCast(list[(i - 1 + list.length) % list.length].key); }, 800); }
     if (!m) { OV.classList.remove('open'); document.body.classList.remove('ov-lock'); setTimeout(() => { if (!OV.classList.contains('open')) OV.hidden = true; }, 500); return; }
     open(m);
   }
@@ -126,7 +135,7 @@ function open(m) {
     text = `<div class="layer t">
       <div class="t-title tl" style="${pos(b.title, 'width:auto;')}${fs(64)}">${esc(m.title)}</div>
       <div class="t-body" style="${pos(b.body)}${fs(50)}">${m.body.split('\n').map((l, i) => `<span class="tl" style="--d:${(i * 0.08 + .55).toFixed(2)}s">${esc(l)}</span>`).join('')}</div>
-      <div class="t-name" style="left:${pct(1245, W)};top:${pct(b.name[1] + 72, H)};${fs(Math.min(140, Math.round(720 / [...m.name].length)))}">${m.kana ? `<span class="t-kana">${esc(m.kana)}</span>` : ''}${esc(m.name)}</div>
+      <div class="t-name" style="left:${pct(1245, W)};top:${pct(b.name[1] + 72, H)};${fs(Math.min(140, Math.round(720 / [...m.name].length)))}">${esc(m.name)}</div>
     </div>`;
   }
   L.innerHTML = `

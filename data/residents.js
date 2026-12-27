@@ -1068,7 +1068,7 @@ window.CAST_MEDIA = {
  "aoi": {
   "w": 1597,
   "h": 1171,
-  "bg": "img/cast/aoi/bg.webp",
+  "bg": "img/cast/iori/bg.webp",
   "chara": "img/cast/aoi/chara.webp",
   "textBaked": false,
   "eye": [
@@ -1080,7 +1080,8 @@ window.CAST_MEDIA = {
    690,
    345,
    440
-  ]
+  ],
+  "bgOwn": "img/cast/aoi/bg.webp"
  },
  "shion": {
   "w": 1597,
@@ -1221,7 +1222,7 @@ window.CAST_MEDIA = {
  "kagari": {
   "w": 1597,
   "h": 1171,
-  "bg": "img/cast/kagari/bg.webp",
+  "bg": "img/cast/matsuyuki/bg.webp",
   "chara": "img/cast/kagari/chara.webp",
   "textBaked": false,
   "eye": [
@@ -1233,12 +1234,13 @@ window.CAST_MEDIA = {
    690,
    345,
    440
-  ]
+  ],
+  "bgOwn": "img/cast/kagari/bg.webp"
  },
  "tsumugi": {
   "w": 1597,
   "h": 1171,
-  "bg": "img/cast/tsumugi/bg.webp",
+  "bg": "img/cast/natsume/bg.webp",
   "chara": "img/cast/tsumugi/chara.webp",
   "textBaked": false,
   "eye": [
@@ -1250,12 +1252,13 @@ window.CAST_MEDIA = {
    690,
    345,
    440
-  ]
+  ],
+  "bgOwn": "img/cast/tsumugi/bg.webp"
  },
  "iroha": {
   "w": 1597,
   "h": 1171,
-  "bg": "img/cast/iroha/bg.webp",
+  "bg": "img/cast/zeno/bg.webp",
   "chara": "img/cast/iroha/chara.webp",
   "textBaked": false,
   "eye": [
@@ -1267,7 +1270,8 @@ window.CAST_MEDIA = {
    690,
    345,
    440
-  ]
+  ],
+  "bgOwn": "img/cast/iroha/bg.webp"
  },
  "ikaruga": {
   "w": 1597,
@@ -1289,7 +1293,7 @@ window.CAST_MEDIA = {
  "shirou": {
   "w": 1597,
   "h": 1171,
-  "bg": "img/cast/shirou/bg.webp",
+  "bg": "img/cast/natsume/bg.webp",
   "chara": "img/cast/shirou/chara.webp",
   "textBaked": false,
   "eye": [
@@ -1301,12 +1305,13 @@ window.CAST_MEDIA = {
    690,
    345,
    440
-  ]
+  ],
+  "bgOwn": "img/cast/shirou/bg.webp"
  },
  "mizuki": {
   "w": 1597,
   "h": 1171,
-  "bg": "img/cast/mizuki/bg.webp",
+  "bg": "img/cast/natsume/bg.webp",
   "chara": "img/cast/mizuki/chara.webp",
   "textBaked": false,
   "eye": [
@@ -1318,6 +1323,7 @@ window.CAST_MEDIA = {
    690,
    345,
    440
-  ]
+  ],
+  "bgOwn": "img/cast/mizuki/bg.webp"
  }
 };
