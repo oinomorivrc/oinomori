@@ -105,7 +105,7 @@ page('index.html', 'ホーム', '''    <div class="veil" aria-hidden="true"><img
       <div class="mist"></div>
       <div>
         <p class="catch">選ばれし者だけが辿り着く<br>もう一つの和の世界</p>
-        <span class="logo-wrap"><img class="logo" src="img/logo_white_560.webp" alt="狼森 オイノモリ" fetchpriority="high"></span>
+        <span class="logo-wrap"><img class="logo" src="img/logo_hero.webp" alt="狼森 オイノモリ" width="656" height="657" fetchpriority="high"></span>
       </div>
     </section>
 

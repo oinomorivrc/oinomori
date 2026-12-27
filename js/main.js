@@ -161,7 +161,7 @@ function slideTo(m, dir) {
   const W = md.w || FRAME.w, H = md.h || FRAME.h;
   fr.querySelectorAll('.ov-layers').forEach((l, i, all) => { if (i < all.length - 1) l.remove(); });   // 前のスライドが途中なら片付ける
   const old = fr.querySelector('.ov-layers');
-  const nl = document.createElement('div'); nl.className = 'ov-layers pending';
+  const nl = document.createElement('div'); nl.className = 'ov-layers pending pre';   // pre: キャラはまだ出さない
   nl.innerHTML = layersHTML(m, md, W, H);
   nl.style.visibility = 'hidden';   // 文字の大きさは定位置で測る（画面外だとはみ出しと判定される）
   fr.appendChild(nl);
@@ -178,10 +178,16 @@ function slideTo(m, dir) {
       const tr = 'transform .6s cubic-bezier(.22,.7,.2,1)';
       nl.style.transition = old ? tr : ''; if (old) old.style.transition = tr;
       void nl.offsetWidth;
-      nl.classList.remove('pending'); nl.style.transform = 'translate3d(0,0,0)';
+      nl.style.transform = 'translate3d(0,0,0)';
       if (old) old.style.transform = `translate3d(${-dir * 100}%,0,0)`;
-      hito.textContent = (m.hitokoto || []).join('\n'); hito.classList.remove('swap');
-      setTimeout(() => { if (old && old.parentNode) old.remove(); nl.style.transition = ''; nl.style.transform = ''; }, 650);
+      // 横移動が終わってから、開いたときと同じ動きでキャラ・文字・一言を出す
+      setTimeout(() => {
+        if (old && old.parentNode) old.remove();
+        nl.style.transition = ''; nl.style.transform = '';
+        if (OV._token !== token) return;
+        nl.classList.remove('pending', 'pre');
+        hito.textContent = (m.hitokoto || []).join('\n'); hito.classList.remove('swap');
+      }, old ? 620 : 0);
     });
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (OV._token === token) fitText(fr, W, nl); });

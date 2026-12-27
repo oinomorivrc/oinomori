@@ -91,7 +91,7 @@ img { max-width: 100%; display: block; }
   line-height: 1.8; letter-spacing: .25em; margin: 0 0 28px;
   text-shadow: 0 0 18px rgba(0,0,0,.9);
 }
-.hero .logo { width: min(340px, 64vw); margin: 0 auto; filter: drop-shadow(0 0 14px rgba(0,0,0,.8)); }
+.hero .logo { width: min(398px, 74.97vw); height: auto; margin: max(-28px, -5.27vw) auto; }   /* 影は画像に焼き込み（CSSのfilterはSafariで白い四角になることがある） */
 .hero.small { min-height: 46vh; }
 .hero.small h1 {
   font-family: var(--serif); font-weight: normal; margin: 0;
@@ -273,15 +273,14 @@ main { display: block; }
   display: grid; place-items: center; pointer-events: none;
   animation: veilOut .9s ease 2.1s forwards;
 }
-.veil img { width: min(260px, 56vw); opacity: 0; filter: blur(12px) brightness(1.4);
+.veil img { width: min(260px, 56vw); opacity: 0;
   animation: inkBloom 1.6s cubic-bezier(.2,.7,.2,1) .2s forwards; }
 .veil::after {
   content: ''; position: absolute; width: 140vmax; height: 140vmax; border-radius: 50%;
   background: radial-gradient(circle, rgba(179,32,42,.35), transparent 60%);
   transform: scale(0); animation: ripple 2.2s ease-out .3s forwards;
 }
-@keyframes inkBloom { 0% { opacity: 0; transform: scale(.86); filter: blur(14px) brightness(1.6); }
-  60% { opacity: 1; filter: blur(0) brightness(1.15); } 100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); } }
+@keyframes inkBloom { 0% { opacity: 0; transform: scale(.86); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(1); } }
 @keyframes ripple { to { transform: scale(1); opacity: 0; } }
 @keyframes veilOut { to { opacity: 0; visibility: hidden; } }
 .veil.skip { display: none; }
@@ -310,8 +309,7 @@ main { display: block; }
   background: radial-gradient(circle, rgba(232,162,90,.32), rgba(255,220,170,.10) 45%, transparent 70%); opacity: 0; will-change: opacity;
   animation: glowPulse 4.5s ease-in-out infinite; animation-delay: calc(var(--logo-delay, 1.4s) + 1.6s); }
 @keyframes glowPulse { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
-@keyframes logoIn { from { opacity: 0; transform: translateY(24px) scale(.94); filter: blur(10px) drop-shadow(0 0 0 rgba(232,162,90,0)); }
-  to { opacity: 1; transform: none; filter: blur(0) drop-shadow(0 0 14px rgba(0,0,0,.8)); } }
+@keyframes logoIn { from { opacity: 0; transform: translateY(24px) scale(.94); } to { opacity: 1; transform: none; } }
 @keyframes glow { 0%,100% { filter: drop-shadow(0 0 14px rgba(0,0,0,.8)); }
   50% { filter: drop-shadow(0 0 22px rgba(232,162,90,.55)) drop-shadow(0 0 6px rgba(255,220,170,.35)); } }
 
@@ -498,6 +496,7 @@ body.ov-lock { overflow: hidden; }
 }
 .cast-ov.open .ov-frame { opacity: 1; transform: none; transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .6s ease; }
 .ov-layers { position: absolute; inset: 0; will-change: transform; }
+.cast-ov.open .ov-layers.pre .chara { transform: translateX(18%); opacity: 0; transition: none; }
 .ov-layers.pending .tl, .ov-layers.pending .t-name, .ov-layers.pending .t-label, .ov-layers.pending .t-attr { animation-play-state: paused !important; }
 .ov-layers .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ov-layers img.layer { object-fit: cover; }
@@ -533,7 +532,7 @@ body.ov-lock { overflow: hidden; }
   opacity: 0; transform: translateY(10px); transition: opacity .8s ease 1.2s, transform .8s ease 1.2s; }
 .cast-ov.open .ov-hito { opacity: 1; transform: none; }
 .cast-ov.open .ov-hito.swap { opacity: 0; transition: opacity .2s ease; }
-.cast-ov.open.settled .ov-hito:not(.swap) { transition: opacity .45s ease .25s; }   /* スライドで切り替えたときの一言は早めに出す */
+.cast-ov.open.settled .ov-hito:not(.swap) { transition: opacity .8s ease 1.2s, transform .8s ease 1.2s; }   /* スライドで切り替えたときの一言は早めに出す */
 .ov-close, .ov-prev, .ov-next { position: absolute; z-index: 3; background: rgba(20,16,22,.6); border: 1px solid var(--line); color: var(--paper);
   font-size: 1.6rem; width: 52px; height: 52px; cursor: pointer; transition: border-color .3s, background .3s; }
 .ov-close { top: 16px; right: 16px; font-size: 1.1rem; }

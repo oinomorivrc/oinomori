@@ -19,7 +19,10 @@ def crop(src, x, y, cw, out, alpha):
     c = Image.new(im.mode, (box[2] - box[0], box[3] - box[1]), (0, 0, 0, 0) if alpha else (28, 24, 32))
     c.paste(im.crop((max(0, box[0]), max(0, box[1]), min(im.width, box[2]), min(im.height, box[3]))), (max(0, -box[0]), max(0, -box[1])))
     c = c.resize((W, H), Image.LANCZOS)
-    p = os.path.join(SITE, out); c.save(p, quality=78, method=6)
+    if alpha:   # 透明な所の色は0に（フィルターをかけたときSafariで透明度が落ちても白く出ない）
+        import numpy as np
+        a = np.array(c); a[a[..., 3] == 0] = 0; c = Image.fromarray(a)
+    p = os.path.join(SITE, out); c.save(p, quality=78, method=6, **({'exact': True} if alpha else {}))
     return os.path.getsize(p)
 for k, md in cm.items():
     if not md.get('eye'): continue
