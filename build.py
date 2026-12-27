@@ -59,14 +59,18 @@ def page(fname, title, body, extra_head='', scripts='', depth=0):
   </main>
 
   <footer class="site-footer">
-    <img src="img/logo_white_560.webp" alt="狼森 オイノモリ" loading="lazy">
-    <p class="org">VampireClub運営　狼森支部</p>
-    <div class="sns">
-      <a href="{VRC_GROUP_URL}" target="_blank" rel="noopener" aria-label="VRChatグループ"><img src="img/icon_vrchat.png" alt="VRChat" width="77" height="36"></a>
-      <a href="{X_URL}" target="_blank" rel="noopener" aria-label="X（旧Twitter）"><img src="img/icon_x.png" alt="X" width="36" height="36"></a>
-    </div>
-    <div class="links">
-      <a href="{TAG_URL}" target="_blank" rel="noopener">#オイノモリVRC</a>
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <img src="img/logo_white_560.webp" alt="狼森 オイノモリ" loading="lazy">
+        <p class="org">VampireClub運営　狼森支部</p>
+      </div>
+      <div class="foot-links">
+        <div class="sns">
+          <a href="{VRC_GROUP_URL}" target="_blank" rel="noopener" aria-label="VRChatグループ"><img src="img/icon_vrchat.png" alt="VRChat" width="77" height="36"></a>
+          <a href="{X_URL}" target="_blank" rel="noopener" aria-label="X（旧Twitter）"><img src="img/icon_x.png" alt="X" width="36" height="36"></a>
+        </div>
+        <a class="tag" href="{TAG_URL}" target="_blank" rel="noopener">#オイノモリVRC</a>
+      </div>
     </div>
     <small>&copy; 狼森-オイノモリ-</small>
   </footer>
