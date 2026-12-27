@@ -27,6 +27,7 @@ def link(fname):
     if _HTML_LINKS: return fname
     return './' if fname == 'index.html' else fname[:-5]
 
+SITE_URL = 'https://oinomorivrc.github.io/oinomori/'
 VRC_GROUP_URL = 'https://vrchat.com/home/group/grp_25052fa9-645d-4695-9fa4-4e0b04970bd3'
 
 def page(fname, title, body, extra_head='', scripts='', depth=0):
@@ -39,6 +40,13 @@ def page(fname, title, body, extra_head='', scripts='', depth=0):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} | オイノモリ</title>
   <meta name="description" content="選ばれし者だけが辿り着く、もう一つの和の世界。VRChat 1対1接客RPイベント「狼森-オイノモリ-」">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="狼森-オイノモリ-">
+  <meta property="og:title" content="{'狼森-オイノモリ-' if fname == 'index.html' else title + ' | 狼森-オイノモリ-'}">
+  <meta property="og:description" content="選ばれし者だけが辿り着く、もう一つの和の世界。VRChat 1対1接客RPイベント「狼森-オイノモリ-」">
+  <meta property="og:image" content="{SITE_URL}img/ogp.jpg">
+  <meta property="og:url" content="{SITE_URL}{'' if fname == 'index.html' else fname[:-5]}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.png">
   <link rel="preload" href="fonts/tamanegi-a.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="css/style.css?v={_v('css/style.css')}">{extra_head}
@@ -99,6 +107,17 @@ def hero_small(title, sub, img, pos='50%'):
 
 
 # ---------------- ホーム ----------------
+MENU = [  # ホームの目録（各ページの見出しと同じ写真・見出し・小見出し）
+    ('about.html', 'オイノモリ<wbr>とは', '狼森の国と<wbr>物語', 'about', '46%'),
+    ('roles.html', '役職', 'ヤクショク', 'roles', '62%'),
+    ('residents.html', 'この国に<wbr>住まう者たち', 'あちこちに<wbr>物語が<wbr>落ちている', 'residents', '46%'),
+    ('visitors.html', '訪れる<wbr>アナタへ', 'あなたは<wbr>「観客」<wbr>ではありません', 'visitors', '50%'),
+    ('schedule.html', '開祭日', '-不定期-', 'schedule', '48%'),
+]
+MENU_HTML = '\n'.join(
+    f'''        <a class="menu-card" href="{link(h)}"><img src="img/menu_{im}.webp" alt="" loading="lazy" width="900" height="506" style="object-position:{pos} center"><span class="menu-txt"><b class="kp">{t}</b><small class="kp">{s}</small></span></a>'''
+    for h, t, s, im, pos in MENU)
+
 page('index.html', 'ホーム', '''    <div class="veil" aria-hidden="true"><img src="img/logo_white_560.webp" alt=""></div>
     <section class="hero">
       <div class="hero-bg-wrap"><div class="hero-bg" style="background-image:url('img/bg_street.webp')"></div></div>
@@ -133,6 +152,13 @@ page('index.html', 'ホーム', '''    <div class="veil" aria-hidden="true"><img
           <button type="button" class="pr-nav pr-prev" aria-label="前の動画">&#x2039;</button>
           <button type="button" class="pr-nav pr-next" aria-label="次の動画">&#x203A;</button>
         </div>
+      </div>
+    </section>
+
+    <section class="section wide reveal menu" aria-label="目録">
+      <h2 class="heading">目録</h2>
+      <div class="menu-grid stagger">
+''' + MENU_HTML + '''
       </div>
     </section>
 
@@ -298,7 +324,7 @@ page('roles.html', '役職', hero_small('役職', 'ヤクショク', 'bg_garden.
     </section>''')
 
 # ---------------- 在籍する人々達 ----------------
-page('residents.html', 'この国に住まう者たち', hero_small('この国に<br class="sp-br">住まう者たち', 'あちこちに物語が落ちている', 'bg_alley.webp', '46%') + '''
+page('residents.html', 'この国に住まう者たち', hero_small('この国に<br class="sp-br">住まう者たち', 'あちこちに<wbr>物語が<wbr>落ちている', 'bg_alley.webp', '46%') + '''
 
     <section class="section reveal">
       <p class="center" style="font-family:var(--serif);font-size:1.15rem;line-height:2.2;margin:0">
