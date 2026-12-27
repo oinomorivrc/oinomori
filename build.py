@@ -8,10 +8,10 @@ TAG_URL = 'https://x.com/hashtag/%E3%82%AA%E3%82%A4%E3%83%8E%E3%83%A2%E3%83%AAVR
 
 NAV = [
     ('index.html', 'ホーム'),
-    ('residents.html', '在籍する人々'),
     ('about.html', 'オイノモリとは'),
-    ('visitors.html', 'オイノモリへ訪れるアナタへ。'),
-    ('roles.html', '-役職-'),
+    ('roles.html', '役職'),
+    ('residents.html', '住人紹介'),
+    ('visitors.html', '訪れるアナタへ'),
     ('schedule.html', '開祭日'),
 ]
 
@@ -149,7 +149,7 @@ page('about.html', 'オイノモリとは', hero_small('狼森', 'オイノモ�
     </section>''')
 
 # ---------------- 訪れるアナタへ ----------------
-page('visitors.html', 'オイノモリへ訪れるアナタへ。', hero_small('訪れるアナタへ', 'あなたは「観客」ではありません', 'bg_torii_path.webp') + '''
+page('visitors.html', '訪れるアナタへ', hero_small('訪れるアナタへ', 'あなたは「観客」ではありません', 'bg_torii_path.webp') + '''
 
     <section class="section prose reveal">
       <p class="lead">――あなたは「観客」ではありません。</p>
@@ -224,7 +224,7 @@ page('roles.html', '役職', hero_small('各職', 'カクショク', 'bg_garden.
     </section>''')
 
 # ---------------- 在籍する人々達 ----------------
-page('residents.html', '在籍する人々', hero_small('この国に住まう者達', 'あちこちに物語が落ちている', 'bg_alley.webp', '46%') + '''
+page('residents.html', '住人紹介', hero_small('この国に住まう者達', 'あちこちに物語が落ちている', 'bg_alley.webp', '46%') + '''
 
     <section class="section reveal">
       <p class="center" style="font-family:var(--serif);font-size:1.15rem;line-height:2.2;margin:0">
@@ -234,7 +234,7 @@ page('residents.html', '在籍する人々', hero_small('この国に住まう�
       </p>
     </section>
 
-    <section class="section wide" id="residents" aria-label="在籍する人々"></section>''',
+    <section class="section wide" id="residents" aria-label="住人紹介"></section>''',
      scripts='  <script src="data/residents.js"></script>')
 
 # ---------------- 開祭日 ----------------
