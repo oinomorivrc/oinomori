@@ -51,6 +51,7 @@ window.RESIDENTS = [
    {
     "key": "kamui",
     "name": "紅月 神威",
+    "kana": "こうづき かむい",
     "hitokoto": [
      "「私は霊災と向き合うさ。いつか、霊災がなくなるその日まで」"
     ],
@@ -94,6 +95,7 @@ window.RESIDENTS = [
    {
     "key": "kouka",
     "name": "綾凪 紅華",
+    "kana": "あやなぎ こうか",
     "hitokoto": [
      "「生きる覚悟のほうが難しいよ。死ぬ覚悟より、ずっと」"
     ],
@@ -143,6 +145,7 @@ window.RESIDENTS = [
    {
     "key": "ikaruga",
     "name": "斑鳩",
+    "kana": "いかるが",
     "hitokoto": [
      "「これくらいで折れるなら、最初から学徒になってない！」"
     ],
@@ -186,6 +189,7 @@ window.RESIDENTS = [
    {
     "key": "iori",
     "name": "朧 伊織",
+    "kana": "おぼろ いおり",
     "hitokoto": [
      "「嫌いでも、守るために振るいます」"
     ],
@@ -229,6 +233,7 @@ window.RESIDENTS = [
    {
     "key": "aoi",
     "name": "蒼衣",
+    "kana": "あおい",
     "hitokoto": [
      "「やはりここの桜はいいね…一緒にみるかい？」"
     ],
@@ -278,6 +283,7 @@ window.RESIDENTS = [
    {
     "key": "kiyokage",
     "name": "水鏡 清影",
+    "kana": "みかがみ きよかげ",
     "hitokoto": [
      "「前を向いて生きよ。あの方の最期の言葉だ。\n…私はうまくやれているだろうか。」"
     ],
@@ -321,6 +327,7 @@ window.RESIDENTS = [
    {
     "key": "shion",
     "name": "栄寿 紫苑",
+    "kana": "えいじゅ しおん",
     "hitokoto": [
      "「安心して。こう見えて仕事はきっちりこなすからさぁ」"
     ],
@@ -370,6 +377,7 @@ window.RESIDENTS = [
    {
     "key": "zeno",
     "name": "鬼影 世乃",
+    "kana": "おにかげ ぜの",
     "hitokoto": [
      "「俺に気安く話しかけるな」"
     ],
@@ -413,6 +421,7 @@ window.RESIDENTS = [
    {
     "key": "iroha",
     "name": "猫橋 いろは",
+    "kana": "ねこはし いろは",
     "hitokoto": [
      "「こんばんは～珍しいお客人さん♪\nあなたは私がどんな人間に見える？」"
     ],
@@ -456,6 +465,7 @@ window.RESIDENTS = [
    {
     "key": "kyou",
     "name": "恭",
+    "kana": "きょう",
     "hitokoto": [
      "「感情など必要ありません。それが「正しい」と教わりました」"
     ],
@@ -505,6 +515,7 @@ window.RESIDENTS = [
    {
     "key": "juri",
     "name": "樹里・松・美湖",
+    "kana": "じゅり・まつ・みこ",
     "hitokoto": [
      "「オイノモリに興味があるのかい？アタシが教えてあげるよ！\nその代わりと言っちゃなんだが…アンタの話も聞かせておくれ」"
     ],
@@ -548,6 +559,7 @@ window.RESIDENTS = [
    {
     "key": "tsumugi",
     "name": "三栗 紬",
+    "kana": "みくり つむぎ",
     "hitokoto": [
      "「あんことみたらし、どっちが好き？」"
     ],
@@ -591,6 +603,7 @@ window.RESIDENTS = [
    {
     "key": "mizuki",
     "name": "葉山 瑞希",
+    "kana": "はやま みずき",
     "hitokoto": [
      "「いらっしゃい。また来てくれたんですね。\nお団子。好きなんですか？」"
     ],
@@ -634,6 +647,7 @@ window.RESIDENTS = [
    {
     "key": "shirou",
     "name": "伏見 四郎",
+    "kana": "ふしみ しろう",
     "hitokoto": [
      "「どうも、いつもご贔屓にして頂きありがとうございます。」"
     ],
@@ -677,6 +691,7 @@ window.RESIDENTS = [
    {
     "key": "misato",
     "name": "蝶番 美里",
+    "kana": "ちょうつがい みさと",
     "hitokoto": [
      "「いらっしゃいませ。今日もゆっくりしていってくださいね？」"
     ],
@@ -720,6 +735,7 @@ window.RESIDENTS = [
    {
     "key": "natsume",
     "name": "東郷 夏梅",
+    "kana": "とうごう なつめ",
     "hitokoto": [
      "「居酒屋往生！美味しいお酒と、美味しいおつまみをご用意してお待ちしておりますよぉ～」"
     ],
@@ -769,6 +785,7 @@ window.RESIDENTS = [
    {
     "key": "matsuyuki",
     "name": "春原 待雪",
+    "kana": "すのはら まつゆき",
     "hitokoto": [
      "「あらいらっしゃい、この場所は気に入ってくれたかしら？」"
     ],
@@ -812,6 +829,7 @@ window.RESIDENTS = [
    {
     "key": "kanoko",
     "name": "鹿子",
+    "kana": "かのこ",
     "hitokoto": [
      "「ずっと……ずうっと、永劫に。緋色のご縁を解きはしないわ」"
     ],
@@ -855,6 +873,7 @@ window.RESIDENTS = [
    {
     "key": "kagari",
     "name": "斎場 篝",
+    "kana": "さいば かがり",
     "hitokoto": [
      "「いらっしゃい～。僕のところに来るってことはなんや、どなたか亡くなられはったんです？」"
     ],
@@ -898,6 +917,7 @@ window.RESIDENTS = [
    {
     "key": "kurama",
     "name": "夢真",
+    "kana": "くらま",
     "hitokoto": [
      "「知らないものを知るのはこんなにもワクワクするのだね！」"
     ],

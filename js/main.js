@@ -64,7 +64,7 @@ function eyeTile(m, md) {
     const gst = `width:${(md.w / g[2] * 100).toFixed(3)}%;left:${(-g[0] / g[2] * 100).toFixed(3)}%;top:${(-g[1] / gh * 100).toFixed(3)}%`;
     pic = `<img class="eb" src="${md.bg}" alt="" style="${gst}"><img class="ec" src="${md.chara}" alt="" style="${st}">`;
   }
-  a.innerHTML = `<span class="eye-pic">${pic}</span><span class="eye-cap"><b>${esc(m.name)}</b>${m.title ? `<small>${esc(m.title)}</small>` : ''}</span>`;
+  a.innerHTML = `<span class="eye-pic">${pic}</span><span class="eye-cap">${m.kana ? `<i class="eye-kana">${esc(m.kana)}</i>` : ''}<b>${esc(m.name)}</b>${m.title ? `<small>${esc(m.title)}</small>` : ''}</span>`;
   return a;
 }
 
@@ -126,7 +126,7 @@ function open(m) {
     text = `<div class="layer t">
       <div class="t-title tl" style="${pos(b.title, 'width:auto;')}${fs(64)}">${esc(m.title)}</div>
       <div class="t-body" style="${pos(b.body)}${fs(50)}">${m.body.split('\n').map((l, i) => `<span class="tl" style="--d:${(i * 0.08 + .55).toFixed(2)}s">${esc(l)}</span>`).join('')}</div>
-      <div class="t-name" style="left:${pct(1245, W)};top:${pct(b.name[1] + 72, H)};${fs(Math.min(140, Math.round(720 / [...m.name].length)))}">${esc(m.name)}</div>
+      <div class="t-name" style="left:${pct(1245, W)};top:${pct(b.name[1] + 72, H)};${fs(Math.min(140, Math.round(720 / [...m.name].length)))}">${m.kana ? `<span class="t-kana">${esc(m.kana)}</span>` : ''}${esc(m.name)}</div>
     </div>`;
   }
   L.innerHTML = `
