@@ -92,7 +92,7 @@ def page(fname, title, body, extra_head='', scripts='', depth=0):
 def hero_small(title, sub, img, pos='50%'):
     # pos: 縦長の画面で背景を切り抜くときの横位置（主役が真ん中からずれている写真用）
     return f'''    <section class="hero small">
-      <div class="hero-bg" style="background-image:url('img/{img}');background-position:{pos} center"></div>
+      <div class="hero-bg-wrap"><div class="hero-bg" style="background-image:url('img/{img}');background-position:{pos} center"></div></div>
       <div class="mist"></div>
       <div><h1>{title}</h1><p class="sub">{sub}</p></div>
     </section>'''

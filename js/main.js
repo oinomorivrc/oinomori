@@ -325,7 +325,7 @@ addEventListener('resize', () => { if (!OV || OV.hidden) return; const fr = OV.q
     const header = document.querySelector('.site-header');
     const bar = document.createElement('div'); bar.className = 'progress'; document.body.appendChild(bar);
     const feats = [...document.querySelectorAll('.feature img')];
-    const heroBg = document.querySelector('.hero.small .hero-bg');   // ホームの背景はCSSで張り付けるので動かさない
+    const heroBg = null;   // ヒーローの背景はCSSで画面に固定しているので動かさない
     let ticking = false, wasScrolled = null;
     const cssScroll = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');   // 対応ブラウザはCSSで動かす
     const headerState = () => {
