@@ -497,6 +497,7 @@ body.ov-lock { overflow: hidden; }
 .cast-ov.open .ov-frame { opacity: 1; transform: none; transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .6s ease; }
 .ov-layers { position: absolute; inset: 0; will-change: transform; }
 .cast-ov.open .ov-layers.pre .chara { transform: translateX(18%); opacity: 0; transition: none; }
+.cast-ov.open .ov-layers.sliding .chara { transition-delay: 0s, 0s; }   /* スライドと同時に出す */
 .ov-layers.pending .tl, .ov-layers.pending .t-name, .ov-layers.pending .t-label, .ov-layers.pending .t-attr { animation-play-state: paused !important; }
 .ov-layers .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ov-layers img.layer { object-fit: cover; }

@@ -180,13 +180,12 @@ function slideTo(m, dir) {
       void nl.offsetWidth;
       nl.style.transform = 'translate3d(0,0,0)';
       if (old) old.style.transform = `translate3d(${-dir * 100}%,0,0)`;
-      // 横移動が終わってから、開いたときと同じ動きでキャラ・文字・一言を出す
+      // 画面の横移動と同時に、開いたときと同じ動きでキャラ・文字・一言を出す
+      nl.classList.add('sliding'); nl.classList.remove('pending', 'pre');
+      hito.textContent = (m.hitokoto || []).join('\n'); hito.classList.remove('swap');
       setTimeout(() => {
         if (old && old.parentNode) old.remove();
         nl.style.transition = ''; nl.style.transform = '';
-        if (OV._token !== token) return;
-        nl.classList.remove('pending', 'pre');
-        hito.textContent = (m.hitokoto || []).join('\n'); hito.classList.remove('swap');
       }, old ? 620 : 0);
     });
   });
