@@ -49,7 +49,14 @@ function renderResidents(root, groups) {
   root.querySelectorAll('.eye').forEach(el => eio ? eio.observe(el) : el.classList.add('in'));
   // 大きな紹介画像は、カーソルを乗せた・触れた人の分だけ先に読み込む（全員分を一度に読まない）
   const warm = e => { const t = e.target.closest && e.target.closest('.eye[data-key]'); if (t) preloadCast(t.dataset.key); };
-  document.addEventListener('pointerover', warm, { passive: true });
+  // スクロール中にカーソルの下を通り過ぎただけでは読み込まない（止まって0.15秒たったら先読み）
+  let lastScroll = 0, hoverT = 0;
+  addEventListener('scroll', () => { lastScroll = performance.now(); clearTimeout(hoverT); }, { passive: true });
+  document.addEventListener('pointerover', e => {
+    clearTimeout(hoverT);
+    if (e.pointerType !== 'mouse') return warm(e);
+    hoverT = setTimeout(() => { if (performance.now() - lastScroll > 150) warm(e); }, 150);
+  }, { passive: true });
   document.addEventListener('focusin', warm);
   document.addEventListener('touchstart', warm, { passive: true });
   setupOverlay();
@@ -59,7 +66,7 @@ const _warmed = new Set();
 function preloadCast(key) {
   const md = (window.CAST_MEDIA || {})[key];
   if (!md || _warmed.has(key)) return; _warmed.add(key);
-  [md.bg, md.chara].forEach(src => { const i = new Image(); i.decoding = 'async'; i.src = src; });
+  [md.bg, md.chara, md.fg].filter(Boolean).forEach(src => { const i = new Image(); i.decoding = 'async'; i.src = src; });
 }
 
 function eyeTile(m, md) {
@@ -107,25 +114,26 @@ function setupOverlay() {
     if (e.key === 'ArrowLeft') step(-1);
     if (e.key === 'ArrowRight') step(1);
   });
-  function step(d) { const cur = (location.hash.match(/^#c-(.+)$/) || [])[1]; const i = idx(cur); if (i < 0) return; location.hash = 'c-' + list[(i + d + list.length) % list.length].key; }
+  let shown = null, pendDir = 0;
+  function step(d) { const cur = (location.hash.match(/^#c-(.+)$/) || [])[1]; const i = idx(cur); if (i < 0) return; pendDir = d; location.hash = 'c-' + list[(i + d + list.length) % list.length].key; }
   function close() { if (location.hash.startsWith('#c-')) history.pushState('', document.title, location.pathname + location.search); route(); }
   function route() {
     const k = (location.hash.match(/^#c-(.+)$/) || [])[1];
     const m = k && list.find(x => x.key === k);
     if (m) { const i = idx(k); preloadCast(k); setTimeout(() => { preloadCast(list[(i + 1) % list.length].key); preloadCast(list[(i - 1 + list.length) % list.length].key); }, 800); }
-    if (!m) { OV.classList.remove('open', 'settled'); document.body.classList.remove('ov-lock'); setTimeout(() => { if (!OV.classList.contains('open')) OV.hidden = true; }, 500); return; }
-    open(m);
+    if (!m) { shown = null; OV.classList.remove('open', 'settled'); document.body.classList.remove('ov-lock'); setTimeout(() => { if (!OV.classList.contains('open')) OV.hidden = true; }, 500); return; }
+    if (shown && !OV.hidden && OV.classList.contains('open') && shown !== k) {
+      let d = pendDir;
+      if (!d) { const a = idx(shown), b = idx(k), n = list.length; d = ((b - a + n) % n) <= n / 2 ? 1 : -1; }   // 戻る・進むボタンのとき
+      slideTo(m, d);
+    } else open(m);
+    shown = k; pendDir = 0;
   }
   addEventListener('hashchange', route);
   route();
 }
 
-function open(m) {
-  const md = window.CAST_MEDIA[m.key];
-  const fr = OV.querySelector('.ov-frame'), L = OV.querySelector('.ov-layers');
-  const W = md.w || FRAME.w, H = md.h || FRAME.h;
-  fr.style.aspectRatio = `${W} / ${H}`;
-  OV.querySelector('.ov-inner').style.setProperty('--ar', (W / H).toFixed(4));
+function layersHTML(m, md, W, H) {
   const pct = (v, t) => (v / t * 100).toFixed(3) + '%';
   let text = '';
   if (!md.textBaked && m.box) {
@@ -138,12 +146,56 @@ function open(m) {
       <div class="t-name" style="left:${pct(1245, W)};top:${pct(b.name[1] + 72, H)};${fs(Math.min(140, Math.round(720 / [...m.name].length)))}">${esc(m.name)}</div>
     </div>`;
   }
-  L.innerHTML = `
+  return `
     <img class="layer bg" src="${md.bg}" alt="" decoding="async">
     <img class="layer chara" src="${md.chara}" alt="${esc(m.name)}" decoding="async">
     ${md.fg ? `<img class="layer fg" src="${md.fg}" alt="">` : ''}
     ${text}
     <div class="layer shine"></div>`;
+}
+
+// 開いたまま隣の人へ横にスライドする（閉じて開き直さない）
+function slideTo(m, dir) {
+  const md = window.CAST_MEDIA[m.key];
+  const fr = OV.querySelector('.ov-frame');
+  const W = md.w || FRAME.w, H = md.h || FRAME.h;
+  fr.querySelectorAll('.ov-layers').forEach((l, i, all) => { if (i < all.length - 1) l.remove(); });   // 前のスライドが途中なら片付ける
+  const old = fr.querySelector('.ov-layers');
+  const nl = document.createElement('div'); nl.className = 'ov-layers pending';
+  nl.innerHTML = layersHTML(m, md, W, H);
+  nl.style.visibility = 'hidden';   // 文字の大きさは定位置で測る（画面外だとはみ出しと判定される）
+  fr.appendChild(nl);
+  fr.style.setProperty('--u', (fr.clientWidth / W).toFixed(5) + 'px'); fitText(fr, W, nl);
+  nl.style.transform = `translate3d(${dir * 100}%,0,0)`; nl.style.visibility = '';
+  OV.setAttribute('aria-label', m.name); OV.dataset.w = W;
+  const hito = OV.querySelector('.ov-hito');
+  hito.classList.add('swap');
+  const token = OV._token = {};
+  const imgs = [...nl.querySelectorAll('img.layer')].map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}));
+  Promise.race([Promise.all(imgs), new Promise(r => setTimeout(r, 450))]).then(() => {
+    if (OV._token !== token) return;
+    requestAnimationFrame(() => {
+      const tr = 'transform .6s cubic-bezier(.22,.7,.2,1)';
+      nl.style.transition = old ? tr : ''; if (old) old.style.transition = tr;
+      void nl.offsetWidth;
+      nl.classList.remove('pending'); nl.style.transform = 'translate3d(0,0,0)';
+      if (old) old.style.transform = `translate3d(${-dir * 100}%,0,0)`;
+      hito.textContent = (m.hitokoto || []).join('\n'); hito.classList.remove('swap');
+      setTimeout(() => { if (old && old.parentNode) old.remove(); nl.style.transition = ''; nl.style.transform = ''; }, 650);
+    });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (OV._token === token) fitText(fr, W, nl); });
+}
+
+function open(m) {
+  const md = window.CAST_MEDIA[m.key];
+  const fr = OV.querySelector('.ov-frame');
+  fr.querySelectorAll('.ov-layers').forEach((l, i) => { if (i) l.remove(); });
+  const L = fr.querySelector('.ov-layers'); L.className = 'ov-layers'; L.style.transform = L.style.transition = '';
+  const W = md.w || FRAME.w, H = md.h || FRAME.h;
+  fr.style.aspectRatio = `${W} / ${H}`;
+  OV.querySelector('.ov-inner').style.setProperty('--ar', (W / H).toFixed(4));
+  L.innerHTML = layersHTML(m, md, W, H);
   OV.querySelector('.ov-hito').textContent = (m.hitokoto || []).join('\n');
   OV.setAttribute('aria-label', m.name);
   OV.hidden = false; document.body.classList.add('ov-lock');
@@ -163,8 +215,13 @@ function open(m) {
 
 // 紹介文が枠からはみ出したり名前に重ならないよう、文字の大きさと位置を合わせる。
 // まず元の改行のまま入る一番大きい字を探し、入らない行だけ読点・句点で折り返して大きさを保つ。
-function fitText(fr, W) {
-  const body = fr.querySelector('.t-body'), name = fr.querySelector('.t-name'), title = fr.querySelector('.t-title');
+function fitText(fr, W, scope) {
+  scope = scope || fr.querySelector('.ov-layers:last-child') || fr;   // スライド中は新しい方の文字を合わせる
+  const tf = scope.style.transform; if (tf) scope.style.transform = 'none';   // 動かしている途中でも定位置で測る
+  try { fitText0(fr, W, scope); } finally { if (tf) scope.style.transform = tf; }
+}
+function fitText0(fr, W, scope) {
+  const body = scope.querySelector('.t-body'), name = scope.querySelector('.t-name'), title = scope.querySelector('.t-title');
   if (!body || !name) return;
   const F = fr.getBoundingClientRect(), u = F.width / W;
   if (!u) return;
@@ -265,12 +322,16 @@ addEventListener('resize', () => { if (!OV || OV.hidden) return; const fr = OV.q
     const feats = [...document.querySelectorAll('.feature img')];
     const heroBg = document.querySelector('.hero-bg');
     let ticking = false, wasScrolled = null;
+    const cssScroll = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');   // 対応ブラウザはCSSで動かす
+    const headerState = () => {
+      const y = scrollY, sc = wasScrolled ? y > 20 : y > 60;   // 行き来しないよう、戻す位置と切り替える位置をずらす
+      if (sc !== wasScrolled) { header && header.classList.toggle('scrolled', sc); wasScrolled = sc; }
+    };
     const update = () => {
       ticking = false;
       const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
       const rs = feats.map(img => img.parentElement.getBoundingClientRect());   // 先に全部読む
-      const sc = y > 40;
-      if (sc !== wasScrolled) { header && header.classList.toggle('scrolled', sc); wasScrolled = sc; }
+      headerState();
       bar.style.setProperty('--p', h > 0 ? (y / h).toFixed(4) : 0);
       if (heroBg && y < innerHeight * 1.2) heroBg.style.translate = `0 ${(y * .35).toFixed(1)}px`;   // 背景を少し遅らせて奥行きを出す
       feats.forEach((img, i) => {                                               // そのあと書く
@@ -280,12 +341,12 @@ addEventListener('resize', () => { if (!OV || OV.hidden) return; const fr = OV.q
         img.style.setProperty('--py', (t * -40).toFixed(1) + 'px');
       });
     };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    addEventListener('scroll', onScroll, { passive: true }); update();
+    const onScroll = cssScroll ? headerState : () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', onScroll, { passive: true }); requestAnimationFrame(cssScroll ? headerState : update);
     // 上の大きな背景が画面外に出たら、ゆっくり拡大と霧を止める
     const heroEl = document.querySelector('.hero');
     if (heroEl && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e =>
-      document.body.classList.toggle('hero-off', !e.isIntersecting))).observe(heroEl);
+      e.target.classList.toggle('off', !e.isIntersecting))).observe(heroEl);
 
     // --- extra observers: stagger, role-groups, headings ---
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -308,59 +369,36 @@ addEventListener('resize', () => { if (!OV || OV.hidden) return; const fr = OV.q
       c.style.setProperty('--mx', (px * 100).toFixed(1) + '%'); c.style.setProperty('--my', (py * 100).toFixed(1) + '%');
     });
 
-    // --- cursor lantern glow ---
+    // --- cursor lantern glow（動いている間だけ追いかける。止まったら処理しない） ---
     if (fine) {
       const g = document.createElement('div'); g.className = 'cursor-glow'; document.body.appendChild(g);
-      let tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty;
-      addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; document.body.classList.add('has-pointer'); }, { passive: true });
+      let tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, run = false;
+      const loop = () => {
+        x += (tx - x) * .12; y += (ty - y) * .12; g.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        if (Math.abs(tx - x) + Math.abs(ty - y) > .5) requestAnimationFrame(loop); else run = false;
+      };
+      addEventListener('pointermove', e => {
+        tx = e.clientX; ty = e.clientY; document.body.classList.add('has-pointer');
+        if (!run) { run = true; requestAnimationFrame(loop); }
+      }, { passive: true });
       document.addEventListener('pointerleave', () => document.body.classList.remove('has-pointer'));
-      (function loop() { x += (tx - x) * .12; y += (ty - y) * .12; g.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(loop); })();
     }
 
     // --- particles: petals + fireflies ---
-    const cv = document.createElement('canvas'); cv.id = 'fx'; document.body.appendChild(cv);
-    const ctx = cv.getContext('2d'); let W, H, dpr;
-    const resize = () => { dpr = 1; W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px'; };
-    resize(); addEventListener('resize', resize);
+    // 画面全体のキャンバスに毎コマ描くと重いので、CSSアニメーション（合成処理だけで動く）にする
+    const fx = document.createElement('div'); fx.id = 'fx'; fx.setAttribute('aria-hidden', 'true');
     const small = innerWidth < 700;
     const rnd = (a, b) => a + Math.random() * (b - a);
-    const petals = Array.from({ length: small ? 14 : 26 }, () => newPetal(true));
-    const flies = Array.from({ length: small ? 10 : 18 }, () => ({ x: rnd(0, 1), y: rnd(.3, 1), r: rnd(1, 2.4), p: rnd(0, 6.28), s: rnd(.4, 1) }));
-    function newPetal(init) { return { x: rnd(-.1, 1.1), y: init ? rnd(-1, 1) : rnd(-.15, -.05), s: rnd(5, 10), vy: rnd(.0006, .0014), vx: rnd(-.0004, .0008), rot: rnd(0, 6.28), vr: rnd(-.03, .03), sw: rnd(0, 6.28), hue: rnd(340, 360), l: rnd(82, 92) }; }
-    const spr = document.createElement('canvas'); spr.width = spr.height = 64;   // 蛍の光（一度だけ描く）
-    { const s = spr.getContext('2d'), gr = s.createRadialGradient(32, 32, 0, 32, 32, 32);
-      gr.addColorStop(0, 'rgba(255,214,150,1)'); gr.addColorStop(.3, 'rgba(232,162,90,.35)'); gr.addColorStop(1, 'rgba(232,162,90,0)');
-      s.fillStyle = gr; s.fillRect(0, 0, 64, 64); }
-    let mouseX = .5, mouseY = .5;
-    addEventListener('pointermove', e => { mouseX = e.clientX / innerWidth; mouseY = e.clientY / innerHeight; }, { passive: true });
-    let last = performance.now(), visible = true;
-    document.addEventListener('visibilitychange', () => { visible = !document.hidden; last = performance.now(); if (visible) requestAnimationFrame(tick); });
-    function tick(now) {
-      if (!visible) return;
-      if (document.body.classList.contains('ov-lock')) { last = now; requestAnimationFrame(tick); return; }
-      const dt = Math.min(50, now - last) / 16.7; last = now;
-      ctx.clearRect(0, 0, W, H);
-      // fireflies
-      flies.forEach(f => {
-        f.p += .02 * dt * f.s; f.x += Math.cos(f.p * .7) * .0006 * dt; f.y += Math.sin(f.p) * .0005 * dt;
-        if (f.x < -.05) f.x = 1.05; if (f.x > 1.05) f.x = -.05; if (f.y < .2) f.y = 1; if (f.y > 1.05) f.y = .25;
-        const a = (Math.sin(f.p * 1.7) + 1) / 2 * .8 + .1, x = f.x * W, y = f.y * H, R = f.r * dpr * 7;
-        ctx.globalAlpha = a; ctx.drawImage(spr, x - R, y - R, R * 2, R * 2);
-      });
-      ctx.globalAlpha = 1;
-      // petals
-      petals.forEach((p, i) => {
-        p.sw += .02 * dt; p.y += p.vy * dt; p.x += (p.vx + Math.sin(p.sw) * .0006 + (mouseX - .5) * .0004) * dt; p.rot += p.vr * dt;
-        if (p.y > 1.08 || p.x < -.15 || p.x > 1.15) petals[i] = newPetal(false);
-        const x = p.x * W, y = p.y * H, s = p.s * dpr;
-        ctx.save(); ctx.translate(x, y); ctx.rotate(p.rot); ctx.scale(1, Math.abs(Math.cos(p.sw * 1.3)) * .7 + .3);
-        ctx.fillStyle = `hsla(${p.hue},70%,${p.l}%,.85)`;
-        ctx.beginPath(); ctx.moveTo(0, -s); ctx.bezierCurveTo(s * .9, -s * .6, s * .7, s * .7, 0, s); ctx.bezierCurveTo(-s * .7, s * .7, -s * .9, -s * .6, 0, -s); ctx.fill();
-        ctx.restore();
-      });
-      requestAnimationFrame(tick);
+    let html = '';
+    for (let i = 0; i < (small ? 14 : 26); i++) {
+      const dur = rnd(14, 30), s = rnd(5, 10) * 2, hue = rnd(340, 360).toFixed(0), l = rnd(82, 92).toFixed(0);
+      html += `<span class="pt" style="left:${rnd(-5, 100).toFixed(1)}%;width:${s.toFixed(1)}px;height:${(s * 1.25).toFixed(1)}px;background:hsla(${hue},70%,${l}%,.85);animation-duration:${dur.toFixed(1)}s;animation-delay:${(-rnd(0, dur)).toFixed(1)}s"></span>`;
     }
-    requestAnimationFrame(tick);
+    for (let i = 0; i < (small ? 10 : 18); i++) {
+      const r = rnd(1, 2.4) * 14;
+      html += `<span class="ff" style="left:${rnd(0, 100).toFixed(1)}%;top:${rnd(30, 95).toFixed(1)}%;width:${r.toFixed(0)}px;height:${r.toFixed(0)}px;animation-duration:${rnd(8, 16).toFixed(1)}s;animation-delay:${(-rnd(0, 16)).toFixed(1)}s"></span>`;
+    }
+    fx.innerHTML = html; document.body.appendChild(fx);
   });
 })();
 
