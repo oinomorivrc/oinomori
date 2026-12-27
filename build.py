@@ -10,7 +10,7 @@ NAV = [
     ('index.html', 'ホーム'),
     ('about.html', 'オイノモリとは'),
     ('roles.html', '役職'),
-    ('residents.html', '住人紹介'),
+    ('residents.html', 'この国に住まう者たち'),
     ('visitors.html', '訪れるアナタへ'),
     ('schedule.html', '開祭日'),
 ]
@@ -121,7 +121,7 @@ page('index.html', 'ホーム', '''    <div class="veil" aria-hidden="true"><img
     </section>''')
 
 # ---------------- オイノモリとは ----------------
-page('about.html', 'オイノモリとは', hero_small('狼森', 'オイノモリの国と物語', 'bg_aerial.webp', '46%') + '''
+page('about.html', 'オイノモリとは', hero_small('オイノモリとは', '狼森の国と物語', 'bg_aerial.webp', '46%') + '''
 
     <section class="section prose reveal">
       <p class="lead">――深い森と霧に抱かれた、調律の国。</p>
@@ -212,7 +212,7 @@ cards = '\n'.join(
           <div><h3>{n}</h3><span class="kana">{k}</span></div>
           <div>{''.join(f'<p>{p}</p>' for p in ps)}</div>
         </article>''' for i, (n, f, pos, k, ps) in enumerate(ROLES))
-page('roles.html', '役職', hero_small('各職', 'カクショク', 'bg_garden.webp', '62%') + f'''
+page('roles.html', '役職', hero_small('役職', 'ヤクショク', 'bg_garden.webp', '62%') + f'''
 
     <section class="section reveal">
       <p class="center" style="font-family:var(--serif);font-size:1.15rem;line-height:2.2;margin:0 0 56px">
@@ -224,7 +224,7 @@ page('roles.html', '役職', hero_small('各職', 'カクショク', 'bg_garden.
     </section>''')
 
 # ---------------- 在籍する人々達 ----------------
-page('residents.html', '住人紹介', hero_small('この国に住まう者達', 'あちこちに物語が落ちている', 'bg_alley.webp', '46%') + '''
+page('residents.html', 'この国に住まう者たち', hero_small('この国に<br class="sp-br">住まう者たち', 'あちこちに物語が落ちている', 'bg_alley.webp', '46%') + '''
 
     <section class="section reveal">
       <p class="center" style="font-family:var(--serif);font-size:1.15rem;line-height:2.2;margin:0">
@@ -234,7 +234,7 @@ page('residents.html', '住人紹介', hero_small('この国に住まう者達',
       </p>
     </section>
 
-    <section class="section wide" id="residents" aria-label="住人紹介"></section>''',
+    <section class="section wide" id="residents" aria-label="この国に住まう者たち"></section>''',
      scripts='  <script src="data/residents.js"></script>')
 
 # ---------------- 開祭日 ----------------
