@@ -105,7 +105,7 @@ page('index.html', 'ホーム', '''    <div class="veil" aria-hidden="true"><img
       <div class="mist"></div>
       <div>
         <p class="catch">選ばれし者だけが辿り着く<br>もう一つの和の世界</p>
-        <span class="logo-wrap"><img class="logo" src="img/logo_hero.webp" alt="狼森 オイノモリ" width="656" height="657" fetchpriority="high"></span>
+        <h1 class="logo-wrap"><img class="logo" src="img/logo_hero.webp" alt="狼森 オイノモリ" width="656" height="657" fetchpriority="high"></h1>
       </div>
     </section>
 
@@ -164,7 +164,7 @@ page('index.html', 'ホーム', '''    <div class="veil" aria-hidden="true"><img
           </dl>
         </article>
         <article class="vow">
-          <h3 class="vow-title">ご来森に際してのお願い</h3>
+          <h3 class="vow-title kp">ご来森に<wbr>際しての<wbr>お願い</h3>
           <p>この度は、霊域【オイノモリ】へ足をお運びいただき、誠にありがたく存じます。<br>皆さまに静謐にして心安らぐ刻をお過ごしいただくため、下記のお願いと禁則を、あらかじめお目通し願います。</p>
           <h4>撮影・離席について</h4>
           <p>この地にて記録（撮影・録画・配信・画面共有 等）を行う折は、必ず女帝アヤツヒメ、もしくは関わる者（霊災調律官・守刀衆 等）の許しをお取りください。<br>無断での記録行為は、固くこれを禁じます。</p>
@@ -230,7 +230,7 @@ page('visitors.html', '訪れるアナタへ', hero_small('訪れるアナタへ
       <p>オイノモリは、物語を眺めるための国ではなく、あなた自身が物語の一部として足を踏み入れる国です。</p>
       <p>この地に招かれた時点で、あなたはすでに“何者か”として扱われます。</p>
 
-      <h3>あなたは何者として訪れるのか</h3>
+      <h3 class="kp">あなたは<wbr>何者として<wbr>訪れるのか</h3>
       <p>オイノモリに明確な肩書きは用意されていません。それは、あなた自身の選択と振る舞いによって決まるからです。</p>
       <ul class="plain stagger">
         <li>森に迷い込み、導かれるまま歩く旅人</li>
@@ -258,7 +258,7 @@ page('visitors.html', '訪れるアナタへ', hero_small('訪れるアナタへ
       <h3>最後に</h3>
       <p>ここは舞台であり、同時に現実です。あなたが足を踏み入れた瞬間から、オイノモリは動き始めます。</p>
       <p>どうか、無理に演じる必要はありません。あなたのままで、あなたの選択で、この国と向き合ってください。</p>
-      <p class="center">――霧の森の奥で、あなたという存在が訪れるのを、オイノモリは静かに待っています。</p>
+      <p class="center kp">――霧の森の奥で、<wbr>あなたという<wbr>存在が<wbr>訪れるのを、<wbr>オイノモリは<wbr>静かに<wbr>待っています。</p>
     </section>''')
 
 # ---------------- 役職 ----------------

@@ -310,7 +310,7 @@ main { display: block; }
 @keyframes chIn { to { opacity: 1; transform: none; filter: blur(0); } }
 
 .hero .logo { opacity: 0; animation: logoIn 1.6s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--logo-delay, 1.4s); }
-.hero .logo-wrap { position: relative; display: inline-block; }
+.hero .logo-wrap { position: relative; display: inline-block; margin: 0; font-size: inherit; line-height: 0; }
 .hero .logo-wrap::before { content: ''; position: absolute; inset: 8%; border-radius: 50%; z-index: -1; pointer-events: none;
   background: radial-gradient(circle, rgba(232,162,90,.32), rgba(255,220,170,.10) 45%, transparent 70%); opacity: 0; will-change: opacity;
   animation: glowPulse 4.5s ease-in-out infinite; animation-delay: calc(var(--logo-delay, 1.4s) + 1.6s); }
@@ -658,3 +658,11 @@ body.ov-lock #fx, body.ov-lock .cursor-glow { visibility: hidden; }
   .feature img { animation: featPar linear both; animation-timeline: view(); }
   @keyframes featPar { from { translate: 0 -24px; } to { translate: 0 24px; } }
 }
+
+/* 改行の整え：見出しや導入文で1〜2文字だけ次の行に落ちないように、行の長さをそろえ、言葉の途中で切らない */
+h1, h2, h3, .lead, .catch, .center, .sub, .heading-sub, .vow-lead, .vow-close { text-wrap: balance; word-break: auto-phrase; }
+p, li { text-wrap: pretty; }
+.kp { word-break: keep-all; overflow-wrap: anywhere; }   /* 改行は<wbr>の位置（言葉の切れ目）だけで */
+/* 下層ページの見出しは背景が明るい所でも読めるように */
+.hero.small h1, .hero.small .sub { text-shadow: 0 0 12px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.9); }
+.hero.small .sub { color: var(--paper); text-shadow: 0 0 10px rgba(0,0,0,.95), 0 0 4px #000, 0 1px 2px #000; }
