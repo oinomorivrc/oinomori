@@ -75,7 +75,7 @@ img { max-width: 100%; display: block; }
   display: grid; place-items: center; text-align: center;
   overflow: hidden; isolation: isolate;
 }
-/* 背景はヒーローの中に置き、スクロールに合わせてJSで少し遅れて動かす（固定＋切り抜きはスクロールのたびに描き直しになるのでやめた） */
+/* 背景はヒーローの中に置き、スクロールと同じだけ下げて画面に止まって見せる（文字やロゴだけが流れて奥行きが出る） */
 .hero-bg {
   position: absolute; inset: -10% 0; z-index: -2;
   background-color: var(--ink); background-position: center; background-size: cover; background-repeat: no-repeat;
@@ -650,7 +650,7 @@ body.ov-lock #fx, body.ov-lock .cursor-glow { visibility: hidden; }
   .progress { animation: progFill linear both; animation-timeline: scroll(root); }
   @keyframes progFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   .hero:not(.small) .hero-bg { animation: kenburns 28s ease-in-out infinite alternate, heroPar linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 120vh; }
-  @keyframes heroPar { from { translate: 0 0; } to { translate: 0 42vh; } }
+  @keyframes heroPar { from { translate: 0 0; } to { translate: 0 120vh; } }   /* スクロールと同じだけ下げる＝背景はその場に止まって見える */
   .feature img { animation: featPar linear both; animation-timeline: view(); }
   @keyframes featPar { from { translate: 0 -24px; } to { translate: 0 24px; } }
 }

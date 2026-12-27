@@ -338,7 +338,7 @@ addEventListener('resize', () => { if (!OV || OV.hidden) return; const fr = OV.q
       const rs = feats.map(img => img.parentElement.getBoundingClientRect());   // 先に全部読む
       headerState();
       bar.style.setProperty('--p', h > 0 ? (y / h).toFixed(4) : 0);
-      if (heroBg && y < innerHeight * 1.2) heroBg.style.translate = `0 ${(y * .35).toFixed(1)}px`;   // 背景を少し遅らせて奥行きを出す
+      if (heroBg && y < innerHeight * 1.2) heroBg.style.translate = `0 ${y.toFixed(1)}px`;   // 背景はその場に止めて、手前だけ流す
       feats.forEach((img, i) => {                                               // そのあと書く
         const r = rs[i];
         if (r.bottom < -200 || r.top > innerHeight + 200) return;
