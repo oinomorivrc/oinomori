@@ -325,7 +325,7 @@ addEventListener('resize', () => { if (!OV || OV.hidden) return; const fr = OV.q
     const header = document.querySelector('.site-header');
     const bar = document.createElement('div'); bar.className = 'progress'; document.body.appendChild(bar);
     const feats = [...document.querySelectorAll('.feature img')];
-    const heroBg = document.querySelector('.hero-bg');
+    const heroBg = document.querySelector('.hero.small .hero-bg');   // ホームの背景はCSSで張り付けるので動かさない
     let ticking = false, wasScrolled = null;
     const cssScroll = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');   // 対応ブラウザはCSSで動かす
     const headerState = () => {
@@ -338,7 +338,7 @@ addEventListener('resize', () => { if (!OV || OV.hidden) return; const fr = OV.q
       const rs = feats.map(img => img.parentElement.getBoundingClientRect());   // 先に全部読む
       headerState();
       bar.style.setProperty('--p', h > 0 ? (y / h).toFixed(4) : 0);
-      if (heroBg && y < innerHeight * 1.2) heroBg.style.translate = `0 ${y.toFixed(1)}px`;   // 背景はその場に止めて、手前だけ流す
+      if (heroBg && y < innerHeight * 1.2) heroBg.style.translate = `0 ${(y * .35).toFixed(1)}px`;   // 下層ページの見出し背景は少し遅らせる（CSS未対応ブラウザのみ）
       feats.forEach((img, i) => {                                               // そのあと書く
         const r = rs[i];
         if (r.bottom < -200 || r.top > innerHeight + 200) return;

@@ -101,7 +101,7 @@ def hero_small(title, sub, img, pos='50%'):
 # ---------------- ホーム ----------------
 page('index.html', 'ホーム', '''    <div class="veil" aria-hidden="true"><img src="img/logo_white_560.webp" alt=""></div>
     <section class="hero">
-      <div class="hero-bg" style="background-image:url('img/bg_street.webp')"></div>
+      <div class="hero-bg-wrap"><div class="hero-bg" style="background-image:url('img/bg_street.webp')"></div></div>
       <div class="mist"></div>
       <div>
         <p class="catch">選ばれし者だけが辿り着く<br>もう一つの和の世界</p>
