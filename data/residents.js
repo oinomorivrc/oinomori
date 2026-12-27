@@ -51,7 +51,7 @@ window.RESIDENTS = [
    {
     "key": "kamui",
     "name": "紅月 神威",
-    "kana": "こうづき かむい",
+    "kana": "あかつき かむい",
     "hitokoto": [
      "「私は霊災と向き合うさ。いつか、霊災がなくなるその日まで」"
     ],
@@ -377,7 +377,7 @@ window.RESIDENTS = [
    {
     "key": "zeno",
     "name": "鬼影 世乃",
-    "kana": "おにかげ ぜの",
+    "kana": "きえい ぜの",
     "hitokoto": [
      "「俺に気安く話しかけるな」"
     ],
@@ -873,7 +873,7 @@ window.RESIDENTS = [
    {
     "key": "kagari",
     "name": "斎場 篝",
-    "kana": "さいば かがり",
+    "kana": "さいじょう かがり",
     "hitokoto": [
      "「いらっしゃい～。僕のところに来るってことはなんや、どなたか亡くなられはったんです？」"
     ],
