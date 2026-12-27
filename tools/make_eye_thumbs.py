@@ -13,6 +13,7 @@ W, H = 720, 180
 tot = 0
 def crop(src, x, y, cw, out, alpha):
     im = Image.open(os.path.join(SITE, src)).convert('RGBA' if alpha else 'RGB')
+    sx = im.width / 1597; x, y, cw = x * sx, y * sx, cw * sx   # 座標は1597幅基準。画像が大きくてもそれに合わせる
     ch = cw / 4
     box = (round(x), round(y), round(x + cw), round(y + ch))
     c = Image.new(im.mode, (box[2] - box[0], box[3] - box[1]), (0, 0, 0, 0) if alpha else (28, 24, 32))
