@@ -46,3 +46,13 @@ VRChatの1対1接客RPイベント「狼森-オイノモリ-」の公式サイ�
 - 月見祭（11/22）のカウントダウン画像は全日分作成・使用済み
 - 役職カードの上に写真を追加（img/role_*.webp、build.py の ROLES に画像名と縦の切り抜き位置）
 - 開祭時刻は「22:15～」（終わりは書かない）。ホームの「下へ」は削除
+
+## 2026-12-27 の更新（GitHub Pages 公開後）
+- 本番は https://oinomorivrc.github.io/oinomori/ （リポジトリ oinomorivrc/oinomori の main 直下）。push すれば1〜2分で反映
+- サイト内リンクは拡張子なし（/about など）。claude.ai のアーティファクト用は `LINKS=html python3 build.py` で .html 付きを作る
+- CSS/JS/住人データは ?v=中身のハッシュ 付きで読み込む（キャッシュで古い版が残らない）
+- フォントは2分割：fonts/tamanegi-a.woff（全ページ共通）と tamanegi-b.woff（住人紹介だけ）。文字を足したら `python3 tools/build_font.py`（ブラウザで実際にたまねぎ楷書になる文字を集めて作り直し、CSSの unicode-range もこの結果に合わせる）
+- 重さ対策：霧・カーソル光の mix-blend-mode をやめた／ヒーロー背景は固定＋clip-path をやめ JS の視差（translate）に／ロゴの光は opacity のみで点滅／花びらは等倍解像度・蛍は事前描画
+- ホーム：ヒーロー直下に PR動画スライド（ザラーシャ・斑鳩）、約束（お願い／ご来森に際してのお願い／禁則事項）。フッターに VRChatグループ・X のアイコン
+- オイノモリとは：四神獣に説明文、黒狐は「堕神獣」として別枠
+- 禁則事項の陸「または私的な友人申請、つきまとい行為」は元画像の文面のまま（頭に言葉が抜けている可能性あり）
