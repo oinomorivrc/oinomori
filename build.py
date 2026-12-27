@@ -20,9 +20,18 @@ NAV = [
 ]
 
 
+import os as _os
+_HTML_LINKS = _os.environ.get('LINKS') == 'html'
+def link(fname):
+    """サイト内リンク。GitHub Pages では about.html を /about で開けるので拡張子を付けない"""
+    if _HTML_LINKS: return fname
+    return './' if fname == 'index.html' else fname[:-5]
+
+VRC_GROUP_URL = 'https://vrchat.com/home/group/grp_25052fa9-645d-4695-9fa4-4e0b04970bd3'
+
 def page(fname, title, body, extra_head='', scripts='', depth=0):
     nav = '\n'.join(
-        f'      <a href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{t}</a>' for h, t in NAV)
+        f'      <a href="{link(h)}"{" aria-current=\"page\"" if h == fname else ""}>{t}</a>' for h, t in NAV)
     html = f'''<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -30,13 +39,14 @@ def page(fname, title, body, extra_head='', scripts='', depth=0):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} | オイノモリ</title>
   <meta name="description" content="選ばれし者だけが辿り着く、もう一つの和の世界。VRChat 1対1接客RPイベント「狼森-オイノモリ-」">
-  <link rel="icon" href="img/logo_white.png">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preload" href="fonts/tamanegi-a.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="css/style.css?v={_v('css/style.css')}">{extra_head}
 </head>
 <body>
   <header class="site-header">
     <div class="inner">
-      <a class="brand" href="index.html"><img src="img/logo_white.png" alt=""><span>狼森</span></a>
+      <a class="brand" href="{link('index.html')}"><img src="img/logo_white_112.webp" alt="" width="44" height="44"><span>狼森</span></a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav">目録</button>
       <nav class="nav" id="nav" aria-label="サイト内">
 {nav}
@@ -49,13 +59,14 @@ def page(fname, title, body, extra_head='', scripts='', depth=0):
   </main>
 
   <footer class="site-footer">
-    <img src="img/logo_white.png" alt="狼森 オイノモリ">
+    <img src="img/logo_white_560.webp" alt="狼森 オイノモリ" loading="lazy">
     <p class="org">VampireClub運営　狼森支部</p>
+    <div class="sns">
+      <a href="{VRC_GROUP_URL}" target="_blank" rel="noopener" aria-label="VRChatグループ"><img src="img/icon_vrchat.png" alt="VRChat" width="77" height="36"></a>
+      <a href="{X_URL}" target="_blank" rel="noopener" aria-label="X（旧Twitter）"><img src="img/icon_x.png" alt="X" width="36" height="36"></a>
+    </div>
     <div class="links">
-      <a href="{X_URL}" target="_blank" rel="noopener">X（Twitter）</a>
       <a href="{TAG_URL}" target="_blank" rel="noopener">#オイノモリVRC</a>
-      <a href="#" aria-disabled="true">Steam</a>
-      <a href="#" aria-disabled="true">VRChat</a>
     </div>
     <small>&copy; 狼森-オイノモリ-</small>
   </footer>
@@ -84,19 +95,46 @@ def hero_small(title, sub, img, pos='50%'):
 
 
 # ---------------- ホーム ----------------
-page('index.html', 'ホーム', '''    <div class="veil" aria-hidden="true"><img src="img/logo_white.png" alt=""></div>
+page('index.html', 'ホーム', '''    <div class="veil" aria-hidden="true"><img src="img/logo_white_560.webp" alt=""></div>
     <section class="hero">
       <div class="hero-bg" style="background-image:url('img/bg_street.webp')"></div>
-      <div class="mist"></div><div class="mist m2"></div>
+      <div class="mist"></div>
       <div>
         <p class="catch">選ばれし者だけが辿り着く<br>もう一つの和の世界</p>
-        <img class="logo" src="img/logo_white.png" alt="狼森 オイノモリ">
+        <span class="logo-wrap"><img class="logo" src="img/logo_white_560.webp" alt="狼森 オイノモリ" fetchpriority="high"></span>
+      </div>
+    </section>
+
+    <section class="section reveal pr" aria-label="PR動画">
+      <h2 class="heading">PR動画</h2>
+      <div class="pr-slider" aria-roledescription="カルーセル">
+        <div class="pr-tabs" role="tablist"><button type="button" role="tab" aria-selected="true">ザラーシャ</button><button type="button" role="tab" aria-selected="false">斑鳩</button></div>
+        <div class="pr-view">
+          <div class="pr-track">
+          <figure class="pr-slide" aria-roledescription="スライド" aria-label="1 / 2：ザラーシャ">
+            <a class="yt" href="https://www.youtube.com/watch?v=UMfy9POmwvQ" data-yt="UMfy9POmwvQ" target="_blank" rel="noopener" aria-label="ザラーシャのPR動画を再生（YouTube）">
+              <img src="https://i.ytimg.com/vi/UMfy9POmwvQ/maxresdefault.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/UMfy9POmwvQ/hqdefault.jpg'}else{this.remove()}">
+              <span class="yt-play" aria-hidden="true"></span>
+            </a>
+            <figcaption>狼森-オイノモリ- ザラーシャPR</figcaption>
+          </figure>
+          <figure class="pr-slide" aria-roledescription="スライド" aria-label="2 / 2：斑鳩">
+            <a class="yt" href="https://www.youtube.com/watch?v=QrIHWYp6mYo" data-yt="QrIHWYp6mYo" target="_blank" rel="noopener" aria-label="斑鳩のPR動画を再生（YouTube）">
+              <img src="https://i.ytimg.com/vi/QrIHWYp6mYo/maxresdefault.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/QrIHWYp6mYo/hqdefault.jpg'}else{this.remove()}">
+              <span class="yt-play" aria-hidden="true"></span>
+            </a>
+            <figcaption>狼森-オイノモリ- 斑鳩PR</figcaption>
+          </figure>
+          </div>
+          <button type="button" class="pr-nav pr-prev" aria-label="前の動画">&#x2039;</button>
+          <button type="button" class="pr-nav pr-next" aria-label="次の動画">&#x203A;</button>
+        </div>
       </div>
     </section>
 
     <section class="section wide reveal">
       <div class="feature">
-        <div class="pimg"><img src="img/bg_moon_sakura.webp" alt="満月と夜桜" style="object-position:38% center"></div>
+        <div class="pimg"><img src="img/bg_moon_sakura.webp" alt="満月と夜桜" loading="lazy" style="object-position:38% center"></div>
         <div class="feature-text">
           <h2 class="heading">開祭日</h2>
           <p class="heading-sub">-不定期-</p>
@@ -108,24 +146,46 @@ page('index.html', 'ホーム', '''    <div class="veil" aria-hidden="true"><img
       </div>
     </section>
 
-    <section class="section reveal">
+    <section class="section reveal" id="promise">
       <h2 class="heading">約束</h2>
       <p class="heading-sub">オイノモリを楽しむ為に</p>
-      <div class="prose">
-        <p class="center">オイノモリを楽しむ為には下記の約束をお守りください。</p>
-        <ul class="plain stagger">
-          <li>（約束の内容は準備中です）</li>
-        </ul>
+      <div class="vows">
+        <article class="vow vow-set">
+          <h3 class="vow-title">お願い</h3>
+          <p class="vow-lead">VRChat の【設定】→ ※UIの要素※ を、下記の通りにお願いいたします。</p>
+          <dl class="vow-settings stagger">
+            <div><dt>ネームプレートの表示形式</dt><dd>非表示</dd></div>
+            <div><dt>クイックメニューを開いているときの追加情報</dt><dd>オフ</dd></div>
+            <div><dt>HUDの表示</dt><dd>最小</dd></div>
+          </dl>
+        </article>
+        <article class="vow">
+          <h3 class="vow-title">ご来森に際してのお願い</h3>
+          <p>この度は、霊域【オイノモリ】へ足をお運びいただき、誠にありがたく存じます。<br>皆さまに静謐にして心安らぐ刻をお過ごしいただくため、下記のお願いと禁則を、あらかじめお目通し願います。</p>
+          <h4>撮影・離席について</h4>
+          <p>この地にて記録（撮影・録画・配信・画面共有 等）を行う折は、必ず女帝アヤツヒメ、もしくは関わる者（霊災調律官・守刀衆 等）の許しをお取りください。<br>無断での記録行為は、固くこれを禁じます。</p>
+          <p>また、不要な離席はご遠慮ください。<br>やむを得ず席を外される際は、必ず一言、近くに控える者へお声がけをお願いいたします。</p>
+          <h4>接触について</h4>
+          <p>演目・調律の一環として、調律官や守刀衆より、皆さまへ触れる場面が生じることがございます。</p>
+          <p>されど、お客様から演者・役目を負う者への接触は、原則としてお控えください。<br>森の理を乱さぬよう、ご理解を賜りますと幸いです。</p>
+        </article>
+        <article class="vow vow-ban">
+          <h3 class="vow-title">禁則事項</h3>
+          <p class="vow-lead">以下の行いは、オイノモリの理に反するものとして、固く禁じます。</p>
+          <ol class="vow-list stagger">
+            <li><span class="no">壱</span><span>許可なき撮影・配信・録画・録音・画面共有</span></li>
+            <li><span class="no">弐</span><span>著しく大きなお姿、または過度なパーティクルの使用</span></li>
+            <li><span class="no">参</span><span>演出を損なう急なお姿の変更</span></li>
+            <li><span class="no">肆</span><span>NSFW（性的表現を含む）ご容姿・行為を伴うご参加</span></li>
+            <li><span class="no">伍</span><span>役目を負う者（女帝・調律官・守刀衆 等）への過度な接触</span></li>
+            <li><span class="no">陸</span><span>または私的な友人申請、つきまとい行為</span></li>
+            <li><span class="no">漆</span><span>過度な飲酒状態でのご参加</span></li>
+            <li><span class="no">捌</span><span>他の来訪者の体験を損なう言動・立ち振る舞い</span></li>
+            <li><span class="no">玖</span><span>演者・関係者に負担や迷惑を及ぼす一切の行為</span></li>
+          </ol>
+          <p class="vow-close">何卒ご理解とご協力を賜りますよう、<br>オイノモリ一同、心よりお願い申し上げます。</p>
+        </article>
       </div>
-    </section>
-
-    <section class="section reveal">
-      <h2 class="heading">PR動画</h2>
-      <p class="heading-sub">狼森-オイノモリ- ザラーシャPR</p>
-      <a class="yt" href="https://www.youtube.com/watch?v=UMfy9POmwvQ" data-yt="UMfy9POmwvQ" target="_blank" rel="noopener" aria-label="PR動画を再生（YouTube）">
-        <img src="https://i.ytimg.com/vi/UMfy9POmwvQ/maxresdefault.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/UMfy9POmwvQ/hqdefault.jpg'}else{this.remove()}">
-        <span class="yt-play" aria-hidden="true"></span>
-      </a>
     </section>''')
 
 # ---------------- オイノモリとは ----------------
@@ -147,13 +207,15 @@ page('about.html', 'オイノモリとは', hero_small('オイノモリとは', 
       <p class="center">――オイノモリを護りし古き守護者たち――</p>
       <p>はるか昔、オイノモリがまだ人と理が安定していた時代。<br>この地には四柱の神獣が存在し、国と民、そして森そのものを静かに護っていたと伝えられている。<br>彼らは姿を現すことは稀であり、名を呼ばれることすら畏れ多い存在であった。</p>
       <div class="beasts stagger">
-        <figure class="beast"><img src="img/crest_seiryu.webp" alt="青龍の紋"><figcaption>青龍</figcaption></figure>
-        <figure class="beast"><img src="img/crest_byakko.webp" alt="白虎の紋"><figcaption>白虎</figcaption></figure>
-        <figure class="beast"><img src="img/crest_suzaku.webp" alt="朱雀の紋"><figcaption>朱雀</figcaption></figure>
-        <figure class="beast"><img src="img/crest_genbu.webp" alt="玄武の紋"><figcaption>玄武</figcaption></figure>
-        <figure class="beast"><img src="img/crest_kitsune.webp" alt="黒狐の紋"><figcaption>黒狐</figcaption></figure>
+        <figure class="beast"><img src="img/crest_seiryu.webp" alt="青龍の紋" loading="lazy"><figcaption><b>青龍</b><span>青龍は、森に流れる「気」と「時」の流れを司る神獣。</span></figcaption></figure>
+        <figure class="beast"><img src="img/crest_byakko.webp" alt="白虎の紋" loading="lazy"><figcaption><b>白虎</b><span>白虎は、戦と覚悟を司る神獣。</span></figcaption></figure>
+        <figure class="beast"><img src="img/crest_suzaku.webp" alt="朱雀の紋" loading="lazy"><figcaption><b>朱雀</b><span>朱雀は、火と命、終わりと始まりを司る神獣。</span></figcaption></figure>
+        <figure class="beast"><img src="img/crest_genbu.webp" alt="玄武の紋" loading="lazy"><figcaption><b>玄武</b><span>玄武は、死と記憶、そして封印を司る神獣。</span></figcaption></figure>
       </div>
-      <p class="center" style="margin-top:20px">黒狐　「選択を背負う神獣」</p>
+      <div class="fallen-block">
+        <h3 class="fallen-title">堕神獣</h3>
+        <figure class="beast fallen"><img src="img/crest_kitsune.webp" alt="黒狐の紋" loading="lazy"><figcaption><b>黒狐</b><span>「選択を背負う神獣」</span></figcaption></figure>
+      </div>
     </section>''')
 
 # ---------------- 訪れるアナタへ ----------------

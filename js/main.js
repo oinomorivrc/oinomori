@@ -213,6 +213,9 @@ function fitText(fr, W) {
 }
 
 // resize: keep text unit in sync
+// 紹介文の文字（フォントB）は開いたときに初めて読み込まれるので、届いたら大きさを合わせ直す
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => {
+  if (!OV || OV.hidden) return; const fr = OV.querySelector('.ov-frame'); if (fr) fitText(fr, +OV.dataset.w || FRAME.w); });
 addEventListener('resize', () => { if (!OV || OV.hidden) return; const fr = OV.querySelector('.ov-frame'); fr.style.setProperty('--u', (fr.clientWidth / (+OV.dataset.w || FRAME.w)).toFixed(5) + 'px'); fitText(fr, +OV.dataset.w || FRAME.w); });
 
 /* =========================================================
@@ -243,17 +246,29 @@ addEventListener('resize', () => { if (!OV || OV.hidden) return; const fr = OV.q
     const header = document.querySelector('.site-header');
     const bar = document.createElement('div'); bar.className = 'progress'; document.body.appendChild(bar);
     const feats = [...document.querySelectorAll('.feature img')];
-    const onScroll = () => {
+    const heroBg = document.querySelector('.hero-bg');
+    let ticking = false, wasScrolled = null;
+    const update = () => {
+      ticking = false;
       const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
-      header && header.classList.toggle('scrolled', y > 40);
+      const rs = feats.map(img => img.parentElement.getBoundingClientRect());   // 先に全部読む
+      const sc = y > 40;
+      if (sc !== wasScrolled) { header && header.classList.toggle('scrolled', sc); wasScrolled = sc; }
       bar.style.setProperty('--p', h > 0 ? (y / h).toFixed(4) : 0);
-      feats.forEach(img => {
-        const r = img.parentElement.getBoundingClientRect();
+      if (heroBg && y < innerHeight * 1.2) heroBg.style.translate = `0 ${(y * .35).toFixed(1)}px`;   // 背景を少し遅らせて奥行きを出す
+      feats.forEach((img, i) => {                                               // そのあと書く
+        const r = rs[i];
+        if (r.bottom < -200 || r.top > innerHeight + 200) return;
         const t = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
         img.style.setProperty('--py', (t * -40).toFixed(1) + 'px');
       });
     };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', onScroll, { passive: true }); update();
+    // 上の大きな背景が画面外に出たら、ゆっくり拡大と霧を止める
+    const heroEl = document.querySelector('.hero');
+    if (heroEl && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e =>
+      document.body.classList.toggle('hero-off', !e.isIntersecting))).observe(heroEl);
 
     // --- extra observers: stagger, role-groups, headings ---
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -288,13 +303,17 @@ addEventListener('resize', () => { if (!OV || OV.hidden) return; const fr = OV.q
     // --- particles: petals + fireflies ---
     const cv = document.createElement('canvas'); cv.id = 'fx'; document.body.appendChild(cv);
     const ctx = cv.getContext('2d'); let W, H, dpr;
-    const resize = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px'; };
+    const resize = () => { dpr = 1; W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px'; };
     resize(); addEventListener('resize', resize);
     const small = innerWidth < 700;
     const rnd = (a, b) => a + Math.random() * (b - a);
     const petals = Array.from({ length: small ? 14 : 26 }, () => newPetal(true));
     const flies = Array.from({ length: small ? 10 : 18 }, () => ({ x: rnd(0, 1), y: rnd(.3, 1), r: rnd(1, 2.4), p: rnd(0, 6.28), s: rnd(.4, 1) }));
     function newPetal(init) { return { x: rnd(-.1, 1.1), y: init ? rnd(-1, 1) : rnd(-.15, -.05), s: rnd(5, 10), vy: rnd(.0006, .0014), vx: rnd(-.0004, .0008), rot: rnd(0, 6.28), vr: rnd(-.03, .03), sw: rnd(0, 6.28), hue: rnd(340, 360), l: rnd(82, 92) }; }
+    const spr = document.createElement('canvas'); spr.width = spr.height = 64;   // 蛍の光（一度だけ描く）
+    { const s = spr.getContext('2d'), gr = s.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gr.addColorStop(0, 'rgba(255,214,150,1)'); gr.addColorStop(.3, 'rgba(232,162,90,.35)'); gr.addColorStop(1, 'rgba(232,162,90,0)');
+      s.fillStyle = gr; s.fillRect(0, 0, 64, 64); }
     let mouseX = .5, mouseY = .5;
     addEventListener('pointermove', e => { mouseX = e.clientX / innerWidth; mouseY = e.clientY / innerHeight; }, { passive: true });
     let last = performance.now(), visible = true;
@@ -307,11 +326,10 @@ addEventListener('resize', () => { if (!OV || OV.hidden) return; const fr = OV.q
       flies.forEach(f => {
         f.p += .02 * dt * f.s; f.x += Math.cos(f.p * .7) * .0006 * dt; f.y += Math.sin(f.p) * .0005 * dt;
         if (f.x < -.05) f.x = 1.05; if (f.x > 1.05) f.x = -.05; if (f.y < .2) f.y = 1; if (f.y > 1.05) f.y = .25;
-        const a = (Math.sin(f.p * 1.7) + 1) / 2 * .8 + .1, x = f.x * W, y = f.y * H, r = f.r * dpr;
-        const gr = ctx.createRadialGradient(x, y, 0, x, y, r * 7);
-        gr.addColorStop(0, `rgba(255,214,150,${a})`); gr.addColorStop(.3, `rgba(232,162,90,${a * .35})`); gr.addColorStop(1, 'rgba(232,162,90,0)');
-        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, r * 7, 0, 6.283); ctx.fill();
+        const a = (Math.sin(f.p * 1.7) + 1) / 2 * .8 + .1, x = f.x * W, y = f.y * H, R = f.r * dpr * 7;
+        ctx.globalAlpha = a; ctx.drawImage(spr, x - R, y - R, R * 2, R * 2);
       });
+      ctx.globalAlpha = 1;
       // petals
       petals.forEach((p, i) => {
         p.sw += .02 * dt; p.y += p.vy * dt; p.x += (p.vx + Math.sin(p.sw) * .0006 + (mouseX - .5) * .0004) * dt; p.rot += p.vr * dt;
@@ -361,10 +379,14 @@ document.addEventListener('DOMContentLoaded', () => {
   })();
 });
 
-/* ---------- PR動画: 押したらその場でYouTubeを再生（埋め込みが使えない所ではYouTubeを開く） ---------- */
+/* ---------- PR動画: タブ・矢印・スワイプで切り替え、押したらその場で再生 ---------- */
+// 埋め込みが使えるのは GitHub Pages と手元の確認だけ。それ以外（claude.ai など）では YouTube を開く
+const canEmbed = /github\.io$/.test(location.hostname) || location.protocol === 'file:';
+const ytThumb = id => `<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'}else{this.remove()}"><span class="yt-play" aria-hidden="true"></span>`;
+const stopVideo = a => { if (a.querySelector('iframe')) { a.innerHTML = ytThumb(a.dataset.yt); a.href = 'https://www.youtube.com/watch?v=' + a.dataset.yt; } };
 document.addEventListener('click', e => {
   const a = e.target.closest('a.yt[data-yt]');
-  if (!a || a.querySelector('iframe') || !/github\.io$/.test(location.hostname)) return;
+  if (!a || a.querySelector('iframe') || !canEmbed) return;
   e.preventDefault();
   const f = document.createElement('iframe');
   f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
@@ -373,4 +395,23 @@ document.addEventListener('click', e => {
   f.allowFullscreen = true;
   a.replaceChildren(f);
   a.removeAttribute('href');
+});
+document.querySelectorAll('.pr-slider').forEach(sl => {
+  const track = sl.querySelector('.pr-track'), slides = [...sl.querySelectorAll('.pr-slide')], tabs = [...sl.querySelectorAll('.pr-tabs button')];
+  let i = 0;
+  const go = n => {
+    i = (n + slides.length) % slides.length;
+    track.style.transform = `translate3d(${-i * 100}%,0,0)`;
+    tabs.forEach((t, k) => t.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+    slides.forEach((s, k) => { s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); if (k !== i) s.querySelectorAll('a.yt').forEach(stopVideo); });
+  };
+  tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+  sl.querySelector('.pr-prev').addEventListener('click', () => go(i - 1));
+  sl.querySelector('.pr-next').addEventListener('click', () => go(i + 1));
+  // スワイプ（再生中の動画の上は除く）
+  const view = sl.querySelector('.pr-view'); let x0 = null;
+  view.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+  view.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); });
+  view.addEventListener('pointercancel', () => { x0 = null; });
+  go(0);
 });
