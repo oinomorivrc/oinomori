@@ -575,7 +575,7 @@ body.ov-lock { overflow: hidden; }
 .pr-tabs button { font-family: var(--serif); font-size: 1rem; letter-spacing: .25em; color: var(--paper-dim); background: transparent;
   border: 1px solid var(--line); padding: 6px 20px; cursor: pointer; transition: color .3s, border-color .3s, background .3s; }
 .pr-tabs button[aria-selected="true"] { color: var(--paper); border-color: var(--shu); background: rgba(179,32,42,.25); }
-.pr-view { position: relative; overflow: hidden; touch-action: pan-y; }
+.pr-view { position: relative; z-index: 45; overflow: hidden; touch-action: pan-y; }
 .pr-track { display: flex; transition: transform .6s cubic-bezier(.2,.7,.2,1); will-change: transform; }
 .pr-slide { flex: 0 0 100%; margin: 0; }
 .pr-slide .yt { margin: 0; max-width: none; }
