@@ -6,6 +6,10 @@ ROOT = Path(__file__).parent
 X_URL = 'https://x.com/nyLUVJpOxV87852'
 TAG_URL = 'https://x.com/hashtag/%E3%82%AA%E3%82%A4%E3%83%8E%E3%83%A2%E3%83%AAVRC'
 
+import hashlib as _hl
+def _v(path):
+    return _hl.md5(open(path, 'rb').read()).hexdigest()[:8]
+
 NAV = [
     ('index.html', 'ホーム'),
     ('about.html', 'オイノモリとは'),
@@ -27,7 +31,7 @@ def page(fname, title, body, extra_head='', scripts='', depth=0):
   <title>{title} | オイノモリ</title>
   <meta name="description" content="選ばれし者だけが辿り着く、もう一つの和の世界。VRChat 1対1接客RPイベント「狼森-オイノモリ-」">
   <link rel="icon" href="img/logo_white.png">
-  <link rel="stylesheet" href="css/style.css">{extra_head}
+  <link rel="stylesheet" href="css/style.css?v={_v('css/style.css')}">{extra_head}
 </head>
 <body>
   <header class="site-header">
@@ -56,7 +60,7 @@ def page(fname, title, body, extra_head='', scripts='', depth=0):
     <small>&copy; 狼森-オイノモリ-</small>
   </footer>
 {scripts}
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v={_v('js/main.js')}"></script>
 </body>
 </html>
 '''
@@ -239,7 +243,7 @@ page('residents.html', 'この国に住まう者たち', hero_small('この国�
     </section>
 
     <section class="section wide" id="residents" aria-label="この国に住まう者たち"></section>''',
-     scripts='  <script src="data/residents.js"></script>')
+     scripts=f'  <script src="data/residents.js?v={_v("data/residents.js")}"></script>')
 
 # ---------------- 開祭日 ----------------
 page('schedule.html', '開祭日', hero_small('開祭日', '-不定期-', 'bg_gate.webp', '48%') + '''
