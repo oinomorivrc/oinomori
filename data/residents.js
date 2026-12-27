@@ -966,7 +966,7 @@ window.CAST_MEDIA = {
  "juri": {
   "w": 1597,
   "h": 1171,
-  "bg": "img/cast/juri/bg.webp",
+  "bg": "img/cast/aoi/bg.webp",
   "chara": "img/cast/juri/chara.webp",
   "textBaked": false,
   "eye": [
@@ -984,7 +984,7 @@ window.CAST_MEDIA = {
  "kiyokage": {
   "w": 1597,
   "h": 1171,
-  "bg": "img/cast/juri/bg.webp",
+  "bg": "img/cast/aoi/bg.webp",
   "chara": "img/cast/kiyokage/chara.webp",
   "textBaked": false,
   "eye": [
@@ -997,8 +997,7 @@ window.CAST_MEDIA = {
    345,
    440
   ],
-  "fg": "img/cast/kiyokage/fg.webp",
-  "bgOwn": "img/cast/kiyokage/bg.webp"
+  "fg": "img/cast/kiyokage/fg.webp"
  },
  "kyou": {
   "w": 1597,
@@ -1016,8 +1015,7 @@ window.CAST_MEDIA = {
    345,
    440
   ],
-  "fg": "img/cast/kyou/fg.webp",
-  "bgOwn": "img/cast/kyou/bg.webp"
+  "fg": "img/cast/kyou/fg.webp"
  },
  "matsuyuki": {
   "w": 1597,
@@ -1035,8 +1033,7 @@ window.CAST_MEDIA = {
    345,
    440
   ],
-  "fg": "img/cast/matsuyuki/fg.webp",
-  "bgOwn": "img/cast/matsuyuki/bg.webp"
+  "fg": "img/cast/matsuyuki/fg.webp"
  },
  "kanoko": {
   "w": 1597,
@@ -1072,8 +1069,7 @@ window.CAST_MEDIA = {
    345,
    440
   ],
-  "fg": "img/cast/iori/fg.webp",
-  "bgOwn": "img/cast/iori/bg.webp"
+  "fg": "img/cast/iori/fg.webp"
  },
  "aoi": {
   "w": 1597,
@@ -1109,8 +1105,7 @@ window.CAST_MEDIA = {
    345,
    440
   ],
-  "fg": "img/cast/shion/fg.webp",
-  "bgOwn": "img/cast/shion/bg.webp"
+  "fg": "img/cast/shion/fg.webp"
  },
  "kamui": {
   "w": 1597,
@@ -1128,8 +1123,7 @@ window.CAST_MEDIA = {
    345,
    440
   ],
-  "fg": "img/cast/kamui/fg.webp",
-  "bgOwn": "img/cast/kamui/bg.webp"
+  "fg": "img/cast/kamui/fg.webp"
  },
  "kurama": {
   "w": 1597,
@@ -1152,7 +1146,7 @@ window.CAST_MEDIA = {
  "natsume": {
   "w": 1597,
   "h": 1171,
-  "bg": "img/cast/kouka/bg.webp",
+  "bg": "img/cast/aoi/bg.webp",
   "chara": "img/cast/natsume/chara.webp",
   "textBaked": false,
   "eye": [
@@ -1165,13 +1159,12 @@ window.CAST_MEDIA = {
    345,
    440
   ],
-  "fg": "img/cast/natsume/fg.webp",
-  "bgOwn": "img/cast/natsume/bg.webp"
+  "fg": "img/cast/natsume/fg.webp"
  },
  "misato": {
   "w": 1597,
   "h": 1171,
-  "bg": "img/cast/kouka/bg.webp",
+  "bg": "img/cast/aoi/bg.webp",
   "chara": "img/cast/misato/chara.webp",
   "textBaked": false,
   "eye": [
@@ -1184,13 +1177,12 @@ window.CAST_MEDIA = {
    345,
    440
   ],
-  "fg": "img/cast/misato/fg.webp",
-  "bgOwn": "img/cast/misato/bg.webp"
+  "fg": "img/cast/misato/fg.webp"
  },
  "kouka": {
   "w": 1597,
   "h": 1171,
-  "bg": "img/cast/kouka/bg.webp",
+  "bg": "img/cast/aoi/bg.webp",
   "chara": "img/cast/kouka/chara.webp",
   "textBaked": false,
   "eye": [
@@ -1257,12 +1249,12 @@ window.CAST_MEDIA = {
    345,
    440
   ],
-  "fg": "img/cast/matsuyuki/fg.webp"
+  "fg": "img/cast/kagari/fg.webp"
  },
  "tsumugi": {
   "w": 1597,
   "h": 1171,
-  "bg": "img/cast/kouka/bg.webp",
+  "bg": "img/cast/aoi/bg.webp",
   "chara": "img/cast/tsumugi/chara.webp",
   "textBaked": false,
   "eye": [
@@ -1275,7 +1267,7 @@ window.CAST_MEDIA = {
    345,
    440
   ],
-  "fg": "img/cast/natsume/fg.webp"
+  "fg": "img/cast/tsumugi/fg.webp"
  },
  "iroha": {
   "w": 1597,
@@ -1293,7 +1285,7 @@ window.CAST_MEDIA = {
    345,
    440
   ],
-  "fg": "img/cast/zeno/fg.webp"
+  "fg": "img/cast/iroha/fg.webp"
  },
  "ikaruga": {
   "w": 1597,
@@ -1316,7 +1308,7 @@ window.CAST_MEDIA = {
  "shirou": {
   "w": 1597,
   "h": 1171,
-  "bg": "img/cast/kouka/bg.webp",
+  "bg": "img/cast/aoi/bg.webp",
   "chara": "img/cast/shirou/chara.webp",
   "textBaked": false,
   "eye": [
@@ -1329,12 +1321,12 @@ window.CAST_MEDIA = {
    345,
    440
   ],
-  "fg": "img/cast/natsume/fg.webp"
+  "fg": "img/cast/shirou/fg.webp"
  },
  "mizuki": {
   "w": 1597,
   "h": 1171,
-  "bg": "img/cast/kouka/bg.webp",
+  "bg": "img/cast/aoi/bg.webp",
   "chara": "img/cast/mizuki/chara.webp",
   "textBaked": false,
   "eye": [
@@ -1347,6 +1339,6 @@ window.CAST_MEDIA = {
    345,
    440
   ],
-  "fg": "img/cast/natsume/fg.webp"
+  "fg": "img/cast/mizuki/fg.webp"
  }
-};;
+};;;
