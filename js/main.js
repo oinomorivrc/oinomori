@@ -113,7 +113,7 @@ function setupOverlay() {
     const k = (location.hash.match(/^#c-(.+)$/) || [])[1];
     const m = k && list.find(x => x.key === k);
     if (m) { const i = idx(k); preloadCast(k); setTimeout(() => { preloadCast(list[(i + 1) % list.length].key); preloadCast(list[(i - 1 + list.length) % list.length].key); }, 800); }
-    if (!m) { OV.classList.remove('open'); document.body.classList.remove('ov-lock'); setTimeout(() => { if (!OV.classList.contains('open')) OV.hidden = true; }, 500); return; }
+    if (!m) { OV.classList.remove('open', 'settled'); document.body.classList.remove('ov-lock'); setTimeout(() => { if (!OV.classList.contains('open')) OV.hidden = true; }, 500); return; }
     open(m);
   }
   addEventListener('hashchange', route);
@@ -139,18 +139,26 @@ function open(m) {
     </div>`;
   }
   L.innerHTML = `
-    <img class="layer bg" src="${md.bg}" alt="">
-    <img class="layer chara" src="${md.chara}" alt="${esc(m.name)}">
+    <img class="layer bg" src="${md.bg}" alt="" decoding="async">
+    <img class="layer chara" src="${md.chara}" alt="${esc(m.name)}" decoding="async">
     ${md.fg ? `<img class="layer fg" src="${md.fg}" alt="">` : ''}
     ${text}
     <div class="layer shine"></div>`;
   OV.querySelector('.ov-hito').textContent = (m.hitokoto || []).join('\n');
   OV.setAttribute('aria-label', m.name);
   OV.hidden = false; document.body.classList.add('ov-lock');
-  OV.classList.remove('open'); void OV.offsetWidth; OV.classList.add('open');
+  OV.classList.remove('open', 'settled');
   OV.dataset.w = W;
-  requestAnimationFrame(() => { fr.style.setProperty('--u', (fr.clientWidth / W).toFixed(5) + 'px'); fitText(fr, W); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitText(fr, W));
+  // 演出が始まる前に（まだ透明なうちに）文字の大きさを合わせ、画像の展開も済ませてから開く
+  fr.style.setProperty('--u', (fr.clientWidth / W).toFixed(5) + 'px'); fitText(fr, W);
+  const token = OV._token = {};
+  const imgs = [...L.querySelectorAll('img.layer')].map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}));
+  Promise.race([Promise.all(imgs), new Promise(r => setTimeout(r, 700))]).then(() => {
+    if (OV._token !== token) return;
+    requestAnimationFrame(() => { void OV.offsetWidth; OV.classList.add('open'); });
+    setTimeout(() => { if (OV._token === token) OV.classList.add('settled'); }, 1600);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (OV._token === token) fitText(fr, W); });
 }
 
 // 紹介文が枠からはみ出したり名前に重ならないよう、文字の大きさと位置を合わせる。
@@ -329,6 +337,7 @@ addEventListener('resize', () => { if (!OV || OV.hidden) return; const fr = OV.q
     document.addEventListener('visibilitychange', () => { visible = !document.hidden; last = performance.now(); if (visible) requestAnimationFrame(tick); });
     function tick(now) {
       if (!visible) return;
+      if (document.body.classList.contains('ov-lock')) { last = now; requestAnimationFrame(tick); return; }
       const dt = Math.min(50, now - last) / 16.7; last = now;
       ctx.clearRect(0, 0, W, H);
       // fireflies
