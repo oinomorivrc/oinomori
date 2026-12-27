@@ -360,3 +360,17 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(loop);
   })();
 });
+
+/* ---------- PR動画: 押したらその場でYouTubeを再生（埋め込みが使えない所ではYouTubeを開く） ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.yt[data-yt]');
+  if (!a || a.querySelector('iframe') || !/github\.io$/.test(location.hostname)) return;
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+  f.title = 'PR動画';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  a.replaceChildren(f);
+  a.removeAttribute('href');
+});

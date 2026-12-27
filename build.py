@@ -116,8 +116,12 @@ page('index.html', 'ホーム', '''    <div class="veil" aria-hidden="true"><img
     </section>
 
     <section class="section reveal">
-      <h2 class="heading">公認キャラクター</h2>
-      <p class="heading-sub">Otakara BGM（お宝BGM）</p>
+      <h2 class="heading">PR動画</h2>
+      <p class="heading-sub">狼森-オイノモリ- ザラーシャPR</p>
+      <a class="yt" href="https://www.youtube.com/watch?v=UMfy9POmwvQ" data-yt="UMfy9POmwvQ" target="_blank" rel="noopener" aria-label="PR動画を再生（YouTube）">
+        <img src="https://i.ytimg.com/vi/UMfy9POmwvQ/maxresdefault.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/UMfy9POmwvQ/hqdefault.jpg'}else{this.remove()}">
+        <span class="yt-play" aria-hidden="true"></span>
+      </a>
     </section>''')
 
 # ---------------- オイノモリとは ----------------
