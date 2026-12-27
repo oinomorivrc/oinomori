@@ -177,10 +177,6 @@ main { display: block; }
 .beast img { width: 100%; max-width: 150px; aspect-ratio: 1; filter: drop-shadow(0 0 10px rgba(232,162,90,.25)); transition: transform .4s, filter .4s; }
 .beast:hover img { transform: scale(1.04); filter: drop-shadow(0 0 16px rgba(232,162,90,.45)); }
 .beast figcaption { font-family: var(--serif); font-size: 1.3rem; letter-spacing: .3em; text-align: center; line-height: 1.4; }
-.beast.fallen { border-color: var(--shu-deep); background: radial-gradient(circle at 50% 38%, rgba(179,32,42,.28), transparent 62%), var(--ink-2); }
-.beast.fallen img { filter: drop-shadow(0 0 12px rgba(179,32,42,.6)); }
-.beast.fallen:hover img { filter: drop-shadow(0 0 18px rgba(179,32,42,.85)); }
-.beast small { display: block; font-size: .75rem; letter-spacing: .25em; color: var(--paper-dim); }
 @media (max-width: 720px) { .beasts { gap: 10px; } .beast { flex-basis: calc((100% - 20px) / 3); padding: 12px 8px 10px; gap: 8px; } .beast figcaption { font-size: 1.05rem; } }
 
 /* ---------- residents ---------- */
@@ -375,7 +371,6 @@ body.has-pointer .cursor-glow { opacity: 1; }
 /* --- beasts --- */
 .beast { transition: transform .5s, box-shadow .5s, border-color .5s; }
 .beast:hover { transform: translateY(-6px); border-color: #e9c06a; box-shadow: 0 10px 40px rgba(232,162,90,.25), inset 0 0 40px rgba(232,162,90,.15); }
-.beast.fallen:hover { border-color: var(--shu); box-shadow: 0 10px 40px rgba(179,32,42,.45), inset 0 0 40px rgba(179,32,42,.3); }
 
 /* --- scroll progress --- */
 .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 60; transform-origin: left; transform: scaleX(var(--p, 0));
