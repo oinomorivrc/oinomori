@@ -115,7 +115,7 @@ MENU = [  # ホームの目録（各ページの見出しと同じ写真・見�
     ('schedule.html', '開祭日', '-不定期-', 'schedule', '48%'),
 ]
 MENU_HTML = '\n'.join(
-    f'''        <a class="menu-card" href="{link(h)}"><img src="img/menu_{im}.webp" alt="" loading="lazy" width="900" height="506" style="object-position:{pos} center"><span class="menu-txt"><b class="kp">{t}</b><small class="kp">{s}</small></span></a>'''
+    f'''        <a class="menu-card" href="{link(h)}"><img src="img/menu_{im}.webp" alt="" loading="lazy" width="900" height="506" style="object-position:{pos} center"><span class="menu-txt"><b class="kp">{t}</b></span></a>'''
     for h, t, s, im, pos in MENU)
 
 page('index.html', 'ホーム', '''    <div class="veil" aria-hidden="true"><img src="img/logo_white_560.webp" alt=""></div>

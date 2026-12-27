@@ -676,7 +676,6 @@ p, li { text-wrap: pretty; }
 .menu-txt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 18px 12px 20px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
 .menu-txt b { font-family: var(--serif); font-weight: normal; font-size: 1.15rem; letter-spacing: .1em; line-height: 1.45; text-shadow: 0 0 10px #000; }
 .menu-txt b::after { content: ''; display: block; width: 28px; height: 2px; margin: 10px auto 0; background: var(--shu, #b3202a); transition: width .35s; }
-.menu-txt small { font-size: .72rem; color: var(--paper-dim); letter-spacing: .06em; line-height: 1.6; text-shadow: 0 0 6px #000; }
 .menu-card:hover, .menu-card:focus-visible { border-color: #c9a24a; transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(201,162,74,.3); outline: none; }
 .menu-card:hover img, .menu-card:focus-visible img { transform: scale(1.07); }
 .menu-card:hover .menu-txt b::after, .menu-card:focus-visible .menu-txt b::after { width: 56px; }
